@@ -153,65 +153,87 @@ export const useCartStore = create<CartState>((set, get) => {
 
     setSelectedTableId: (tableId) => {
       set((state) => {
-        // If table changes, load existing cart if table is occupied!
-        if (tableId && state.orderType === 'dine-in') {
-          const tablesStore = useRestaurantStore.getState().tables;
-          const activeFloorCode = useRestaurantStore.getState().activeBranchCode;
-          const activeFloorId = useRestaurantStore.getState().floors[0]?.id; // ground floor default fallback
-          
-          // Let's search floors
-          let boundTable = null;
-          let floorIdFound = '';
-          for (const [fid, tbls] of Object.entries(tablesStore)) {
-            const found = tbls.find((t) => t.id === tableId);
-            if (found) {
-              boundTable = found;
-              floorIdFound = fid;
-              break;
-            }
-          }
+        // Save current cartItems for the old table
+        const oldTableId = state.selectedTableId;
+        const currentCart = state.cartItems;
+        
+        const storedCarts = JSON.parse(localStorage.getItem('dineflow_table_carts') || '{}');
+        if (oldTableId && state.orderType === 'dine-in') {
+          storedCarts[oldTableId] = currentCart;
+          localStorage.setItem('dineflow_table_carts', JSON.stringify(storedCarts));
+        }
 
-          if (boundTable && boundTable.status === 'occupied') {
-            // Find KOT orders from recent active logs
-            const rawQueue = dashboardDataService.getKitchenQueue();
-            const orderForTable = rawQueue.find((o) => o.tableNumber === boundTable?.number && o.status !== 'ready');
-            
-            if (orderForTable) {
-              // Populate cart items based on active kitchen order to let them ADD more items!
-              const mappedCartItems: CartItem[] = orderForTable.items.map((it, idx) => ({
-                id: `kot-item-${idx}`,
-                name: it.name,
-                price: 100, // mock price estimate
-                quantity: it.quantity,
-                category: 'Meals',
-                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=150&h=100&q=80',
-                veg: true,
-                prepTime: 10,
-                selectedModifiers: [],
-                notes: '',
-                isKOTPlaced: true,
-              }));
-              
-              toast.info(`Loaded active session for ${boundTable.number}`);
-              return {
-                selectedTableId: tableId,
-                cartItems: mappedCartItems,
-                customerInfo: { type: 'walk-in', name: 'Existing Table Guest', phone: '' },
-              };
+        // Now, load the cart for the new tableId
+        let nextCart: CartItem[] = [];
+        let isExistingTable = false;
+        if (tableId) {
+          if (storedCarts[tableId]) {
+            nextCart = storedCarts[tableId];
+            isExistingTable = true;
+          } else {
+            // Check if occupied in the store
+            const tablesStore = useRestaurantStore.getState().tables;
+            let boundTable = null;
+            for (const tbls of Object.values(tablesStore)) {
+              const found = tbls.find((t) => t.id === tableId);
+              if (found) {
+                boundTable = found;
+                break;
+              }
+            }
+
+            if (boundTable && boundTable.status === 'occupied') {
+              // Load from kitchen queue
+              const rawQueue = dashboardDataService.getKitchenQueue();
+              const orderForTable = rawQueue.find((o) => o.tableNumber === boundTable?.number && o.status !== 'ready');
+              if (orderForTable) {
+                nextCart = orderForTable.items.map((it, idx) => ({
+                  id: `kot-item-${idx}-${Math.random()}`,
+                  name: it.name,
+                  price: 100, // mock price estimate
+                  quantity: it.quantity,
+                  category: 'Meals',
+                  image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=150&h=100&q=80',
+                  veg: true,
+                  prepTime: 10,
+                  selectedModifiers: [],
+                  notes: '',
+                  isKOTPlaced: true,
+                }));
+                isExistingTable = true;
+              }
             }
           }
         }
-        return { selectedTableId: tableId };
+
+        return {
+          selectedTableId: tableId,
+          cartItems: nextCart,
+          customerInfo: isExistingTable
+            ? { type: 'walk-in', name: 'Existing Table Guest', phone: '' }
+            : { type: 'walk-in', name: 'Walk-In Guest', phone: '' }
+        };
       });
     },
 
     setOrderType: (type) => {
-      set({
-        orderType: type,
-        selectedTableId: null,
-        customerInfo: type === 'dine-in'
-          ? { type: 'walk-in', name: 'Walk-In Guest', phone: '' }
-          : { type: 'existing', name: '', phone: '' },
+      set((state) => {
+        // Save current cart if switching away from dine-in table
+        const oldTableId = state.selectedTableId;
+        if (oldTableId && state.orderType === 'dine-in') {
+          const storedCarts = JSON.parse(localStorage.getItem('dineflow_table_carts') || '{}');
+          storedCarts[oldTableId] = state.cartItems;
+          localStorage.setItem('dineflow_table_carts', JSON.stringify(storedCarts));
+        }
+
+        return {
+          orderType: type,
+          selectedTableId: null,
+          cartItems: [], // clear active cart on order type switch
+          customerInfo: type === 'dine-in'
+            ? { type: 'walk-in', name: 'Walk-In Guest', phone: '' }
+            : { type: 'existing', name: '', phone: '' },
+        };
       });
     },
 
@@ -279,10 +301,17 @@ export const useCartStore = create<CartState>((set, get) => {
     },
 
     clearCart: () => {
-      set({
-        cartItems: [],
-        selectedTableId: null,
-        customerInfo: { type: 'walk-in', name: 'Walk-In Guest', phone: '' },
+      set((state) => {
+        if (state.selectedTableId) {
+          const storedCarts = JSON.parse(localStorage.getItem('dineflow_table_carts') || '{}');
+          delete storedCarts[state.selectedTableId];
+          localStorage.setItem('dineflow_table_carts', JSON.stringify(storedCarts));
+        }
+        return {
+          cartItems: [],
+          selectedTableId: null,
+          customerInfo: { type: 'walk-in', name: 'Walk-In Guest', phone: '' },
+        };
       });
     },
 
@@ -333,7 +362,7 @@ export const useCartStore = create<CartState>((set, get) => {
         type: state.orderType,
         tableId: state.selectedTableId,
         tableName,
-        items: state.cartItems,
+        items: newItems,
         subtotal,
         cgst,
         sgst,
@@ -494,6 +523,11 @@ export const useCartStore = create<CartState>((set, get) => {
           // Transition to Available
           useRestaurantStore.getState().updateTable(floorIdFound, state.selectedTableId, { status: 'available' });
         }
+        
+        // Clear saved cart draft for this table
+        const storedCarts = JSON.parse(localStorage.getItem('dineflow_table_carts') || '{}');
+        delete storedCarts[state.selectedTableId];
+        localStorage.setItem('dineflow_table_carts', JSON.stringify(storedCarts));
       }
 
       // 5. Add dashboard activity logs

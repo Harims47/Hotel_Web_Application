@@ -403,25 +403,29 @@ export const POSRightPanel: React.FC = () => {
 
                 {/* Quantity adjusts */}
                 <div className="flex items-center justify-between border-t border-primary/5 pt-2.5 mt-1 select-none">
-                  <span className="text-[8.5px] font-extrabold uppercase text-textColor-light/60">
+                  <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider ${
+                    item.isKOTPlaced 
+                      ? 'bg-success/10 text-success border border-success/15' 
+                      : 'bg-primary/10 text-primary border border-primary/15'
+                  }`}>
                     {item.isKOTPlaced ? 'KOT Sent' : 'New Item'}
                   </span>
 
-                  <div className="flex items-center border border-primary/10 rounded-lg p-0.5 bg-white">
+                  <div className="flex items-center border border-primary/10 rounded-lg p-1 bg-white gap-3">
                     <button
                       onClick={() => updateQty(item.id, modifierKey, item.quantity - 1)}
-                      className="p-1 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
+                      className="p-1.5 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
                     >
-                      <Minus className="w-3 h-3" />
+                      <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="text-xs font-extrabold text-textColor px-2.5 min-w-[20px] text-center">
+                    <span className="text-xs font-extrabold text-textColor px-3 min-w-[24px] text-center">
                       {item.quantity}
                     </span>
                     <button
                       onClick={() => updateQty(item.id, modifierKey, item.quantity + 1)}
-                      className="p-1 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
+                      className="p-1.5 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
                     >
-                      <Plus className="w-3 h-3" />
+                      <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>

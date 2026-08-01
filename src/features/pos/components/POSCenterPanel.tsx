@@ -245,7 +245,7 @@ export const POSCenterPanel: React.FC = () => {
 
                   {itemQty > 0 ? (
                     <div 
-                      className="flex items-center gap-1 bg-primary text-white rounded-lg p-0.5 h-7 shadow-sm border border-primary"
+                      className="flex items-center gap-3 bg-primary text-white rounded-lg p-1 h-8 shadow-sm border border-primary"
                       onClick={(e) => e.stopPropagation()} // Prevent double clicks
                     >
                       <button
@@ -257,15 +257,15 @@ export const POSCenterPanel: React.FC = () => {
                             updateQty(item.id, key, match.quantity - 1);
                           }
                         }}
-                        className="px-2 py-0.5 hover:bg-primary-dark rounded text-[10px] font-black outline-none select-none"
+                        className="px-2.5 py-1 hover:bg-primary-dark rounded text-[11px] font-black outline-none select-none"
                       >
                         -
                       </button>
-                      <span className="text-[10px] font-extrabold w-4 text-center select-none">{itemQty}</span>
+                      <span className="text-[11px] font-extrabold w-4 text-center select-none">{itemQty}</span>
                       <button
                         type="button"
                         onClick={() => addItem(item)}
-                        className="px-2 py-0.5 hover:bg-primary-dark rounded text-[10px] font-black outline-none select-none"
+                        className="px-2.5 py-1 hover:bg-primary-dark rounded text-[11px] font-black outline-none select-none"
                       >
                         +
                       </button>

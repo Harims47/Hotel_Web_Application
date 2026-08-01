@@ -22,6 +22,7 @@ export const POSPage: React.FC = () => {
 
   // Toggle state for cart drawer (Tablet / Mobile)
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isLeftDrawerOpen, setIsLeftDrawerOpen] = useState(false);
 
   // Cart & Restaurant state
   const cartItems = useCartStore((state) => state.cartItems);
@@ -83,9 +84,9 @@ export const POSPage: React.FC = () => {
       </div>
 
       {/* ======================================================== */}
-      {/* A. TABLET & MOBILE VIEW LAYOUT: Guided touch workflow    */}
+      {/* A. MOBILE VIEW LAYOUT: Guided touch sheet workflows      */}
       {/* ======================================================== */}
-      {(isMobile || isTablet) && (
+      {isMobile && (
         <div className="flex flex-col gap-2 w-full">
           
           {/* STEP 1 & 2: Select Floor & Seated Table Grid (Full Screen Width) */}
@@ -140,7 +141,7 @@ export const POSPage: React.FC = () => {
             </div>
           )}
 
-          {/* Sticky Full-width Bottom Action Bar (Tablet & Mobile) */}
+          {/* Sticky Full-width Bottom Action Bar (Mobile only drawer hook) */}
           {cartItems.length > 0 && !isCartOpen && (
             <div 
               onClick={() => setIsCartOpen(true)}
@@ -159,37 +160,8 @@ export const POSPage: React.FC = () => {
             </div>
           )}
 
-          {/* TABLET DRAWER OVERLAY (Slide-in Right Drawer) */}
-          {isTablet && isCartOpen && (
-            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex justify-end animate-fadeIn">
-              <div className="absolute inset-0" onClick={() => setIsCartOpen(false)} />
-              
-              <div className="relative w-full max-w-sm h-full bg-white shadow-2xl flex flex-col animate-slideInRight z-10">
-                <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10 shrink-0">
-                  <div>
-                    <span className="text-xs font-extrabold text-textColor uppercase tracking-wider">
-                      Review Cart Items
-                    </span>
-                    <p className="text-[9px] text-textColor-light font-bold mt-0.5">Bound Seating: {tableName}</p>
-                  </div>
-                  <button 
-                    onClick={() => setIsCartOpen(false)}
-                    className="text-textColor-light hover:text-primary outline-none text-xs font-bold flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-primary/10"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                    <span>Back to Menu</span>
-                  </button>
-                </div>
-                
-                <div className="flex-1 overflow-hidden">
-                  <POSRightPanel />
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* MOBILE SHEET OVERLAY (Slide-up Bottom Sheet Drawer) */}
-          {isMobile && isCartOpen && (
+          {isCartOpen && (
             <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex flex-col justify-end animate-fadeIn">
               <div className="absolute inset-0" onClick={() => setIsCartOpen(false)} />
               
@@ -211,6 +183,90 @@ export const POSPage: React.FC = () => {
                 </div>
                 
                 <div className="flex-1 overflow-y-auto">
+                  <POSRightPanel />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* B. TABLET PORTRAIT VIEW LAYOUT: Dual Slide-out Drawers   */}
+      {/* ======================================================== */}
+      {isTablet && (
+        <div className="flex flex-col gap-3 w-full animate-fadeIn">
+          {/* Top controller bar for drawers triggers */}
+          <div className="flex justify-between items-center bg-white border border-primary/10 rounded-xl p-3 shadow-sm select-none">
+            <button
+              onClick={() => setIsLeftDrawerOpen(true)}
+              className="px-4 py-2 bg-brandBg/60 hover:bg-primary/5 text-textColor border border-primary/10 rounded-xl text-xs font-extrabold uppercase flex items-center gap-1.5 transition-colors outline-none"
+            >
+              <span>🪑 Floor Seating:</span>
+              <span className="text-primary font-black">{tableName}</span>
+            </button>
+
+            <button
+              onClick={() => setIsCartOpen(true)}
+              className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-extrabold uppercase flex items-center gap-1.5 transition-colors shadow-premium outline-none"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Cart ({totalItemsCount} items) • ₹{Math.round(total)}</span>
+            </button>
+          </div>
+
+          {/* Main Content Area: Food Grid */}
+          <div className="w-full">
+            <POSCenterPanel />
+          </div>
+
+          {/* Tablet Left Drawer (Seating Plan) */}
+          {isLeftDrawerOpen && (
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex justify-start animate-fadeIn">
+              <div className="absolute inset-0" onClick={() => setIsLeftDrawerOpen(false)} />
+              
+              <div className="relative w-full max-w-sm h-full bg-white shadow-2xl flex flex-col animate-slideInLeft z-10">
+                <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10 shrink-0">
+                  <span className="text-xs font-extrabold text-textColor uppercase tracking-wider">
+                    Table Seating Layout
+                  </span>
+                  <button 
+                    onClick={() => setIsLeftDrawerOpen(false)}
+                    className="text-textColor-light hover:text-primary outline-none text-xs font-bold flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-primary/10"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Back to Menu</span>
+                  </button>
+                </div>
+                <div className="flex-1 overflow-hidden">
+                  <POSLeftPanel />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Tablet Right Drawer (Cart Summary) */}
+          {isCartOpen && (
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex justify-end animate-fadeIn">
+              <div className="absolute inset-0" onClick={() => setIsCartOpen(false)} />
+              
+              <div className="relative w-full max-w-sm h-full bg-white shadow-2xl flex flex-col animate-slideInRight z-10">
+                <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10 shrink-0">
+                  <div>
+                    <span className="text-xs font-extrabold text-textColor uppercase tracking-wider">
+                      Review Cart Items
+                    </span>
+                    <p className="text-[9px] text-textColor-light font-bold mt-0.5">Seated: {tableName}</p>
+                  </div>
+                  <button 
+                    onClick={() => setIsCartOpen(false)}
+                    className="text-textColor-light hover:text-primary outline-none text-xs font-bold flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-primary/10"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Back to Menu</span>
+                  </button>
+                </div>
+                <div className="flex-1 overflow-hidden">
                   <POSRightPanel />
                 </div>
               </div>

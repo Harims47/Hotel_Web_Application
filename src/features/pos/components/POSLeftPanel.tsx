@@ -44,10 +44,6 @@ export const POSLeftPanel: React.FC = () => {
       toast.warning('Table is currently being cleaned');
       return;
     }
-    if (table.status === 'occupied') {
-      setViewTableInfo(table);
-      return;
-    }
     setOrderType('dine-in');
     setSelectedTableId(table.id);
   };

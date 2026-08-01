@@ -184,3 +184,16 @@
 .animate-pulse-red-glow {
   animation: pulse-red-glow 2s infinite;
 }
+
+/* Slide in from left drawer animation */
+@keyframes slide-in-left {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.animate-slideInLeft {
+  animation: slide-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
