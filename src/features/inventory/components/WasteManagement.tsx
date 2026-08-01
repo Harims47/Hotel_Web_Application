@@ -65,19 +65,19 @@ export const WasteManagement: React.FC = () => {
       
       {/* Upper Analytics widgets */}
       <div className="lg:col-span-12 grid grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-white border border-primary/10 rounded-2xl p-4.5 shadow-sm">
+        <div className="bg-white border border-primary/10 rounded-2xl px-5 py-4 shadow-sm flex flex-col justify-between min-h-[76px]">
           <span className="text-[9px] font-black uppercase text-textColor-muted block">Today's Waste Cost</span>
-          <h4 className="text-lg font-black text-danger mt-1">₹{totalWasteCost.toLocaleString()}</h4>
+          <h4 className="text-sm font-black text-danger mt-1.5 leading-none">₹{totalWasteCost.toLocaleString()}</h4>
         </div>
-        <div className="bg-white border border-primary/10 rounded-2xl p-4.5 shadow-sm">
+        <div className="bg-white border border-primary/10 rounded-2xl px-5 py-4 shadow-sm flex flex-col justify-between min-h-[76px]">
           <span className="text-[9px] font-black uppercase text-textColor-muted block">Top Waste Item</span>
-          <h4 className="text-lg font-black text-slate-800 mt-1 truncate max-w-[200px]" title={topWaste.name}>
+          <h4 className="text-sm font-black text-slate-800 mt-1.5 leading-none truncate max-w-[200px]" title={topWaste.name}>
             {topWaste.name}
           </h4>
         </div>
-        <div className="bg-white border border-primary/10 rounded-2xl p-4.5 shadow-sm col-span-2 md:col-span-1">
+        <div className="bg-white border border-primary/10 rounded-2xl px-5 py-4 shadow-sm col-span-2 md:col-span-1 flex flex-col justify-between min-h-[76px]">
           <span className="text-[9px] font-black uppercase text-textColor-muted block">Primary Cost Reason</span>
-          <h4 className="text-lg font-black text-amber-500 mt-1 uppercase text-xs tracking-wider">
+          <h4 className="text-xs font-black text-amber-500 mt-1.5 uppercase tracking-wider leading-none">
             {wasteLogs.length > 0 ? wasteLogs[wasteLogs.length - 1].reason : 'No Records'}
           </h4>
         </div>

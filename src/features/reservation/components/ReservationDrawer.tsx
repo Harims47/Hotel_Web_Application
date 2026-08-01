@@ -315,7 +315,7 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
       )}
 
       {/* Main Drawer Body Scrollable */}
-      <form onSubmit={handleFormSubmit} className="flex-1 overflow-y-auto p-5 flex flex-col gap-4.5 scrollbar-thin">
+      <form onSubmit={handleFormSubmit} className="flex-1 overflow-y-auto p-5 flex flex-col gap-5 scrollbar-thin">
         
         {/* CUSTOMER FOUND CRM CARD (Auto Phone search result) */}
         {matchedCustomer && (
@@ -555,7 +555,7 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
             </div>
 
             {/* Smart Recommendation cards */}
-            <div className="bg-slate-50 border border-primary/5 rounded-2xl p-4.5 flex flex-col gap-2.5">
+            <div className="bg-slate-50 border border-primary/5 rounded-2xl p-5 flex flex-col gap-2.5">
               <span className="text-[9px] font-black uppercase text-primary tracking-wider block">
                 🧠 Smart Table Recommendations
               </span>

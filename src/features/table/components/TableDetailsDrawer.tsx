@@ -140,7 +140,7 @@ export const TableDetailsDrawer: React.FC<TableDetailsDrawerProps> = ({
       </div>
 
       {/* Drawer Scroll area body */}
-      <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4.5 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-5 scrollbar-thin">
         
         {/* Active Seating timers and customer info */}
         {table.status === 'occupied' && (

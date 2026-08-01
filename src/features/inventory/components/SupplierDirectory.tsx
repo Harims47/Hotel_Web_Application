@@ -54,7 +54,7 @@ export const SupplierDirectory: React.FC<SupplierDirectoryProps> = ({
     <div className="flex flex-col gap-5 select-none animate-fadeIn">
       
       {/* Header controls */}
-      <div className="flex justify-between items-center bg-white border border-primary/10 rounded-2xl p-4.5 shadow-sm">
+      <div className="flex justify-between items-center bg-white border border-primary/10 rounded-2xl px-6 py-4 shadow-sm">
         <div>
           <h4 className="text-xs font-black uppercase tracking-wider text-textColor leading-none">
             Supplier Operations Directory ({suppliers.length} active suppliers)

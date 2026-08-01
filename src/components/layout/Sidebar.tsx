@@ -14,6 +14,11 @@ import {
   Menu,
   Calendar,
   Boxes,
+  Banknote,
+  ShoppingBag,
+  Smile,
+  Sliders,
+  FileSpreadsheet,
 } from 'lucide-react';
 import { Logo } from './Logo';
 
@@ -40,8 +45,13 @@ const NAVIGATION_CONFIG: NavItem[] = [
   { name: 'Inventory', href: '/inventory', icon: Boxes },
   { name: 'Kitchen', href: '/kitchen', icon: Flame },
   { name: 'Menu', href: '/menu', icon: UtensilsCrossed },
-  { name: 'Analytics', href: '#analytics', icon: BarChart3, isComingSoon: true },
-  { name: 'Staff', href: '#staff', icon: Users, isComingSoon: true },
+  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+  { name: 'Staff', href: '/staff', icon: Users },
+  { name: 'Finance', href: '/finance', icon: Banknote },
+  { name: 'Purchasing', href: '/purchasing', icon: ShoppingBag },
+  { name: 'CRM', href: '/crm', icon: Smile },
+  { name: 'Admin', href: '/admin', icon: Sliders },
+  { name: 'Reports', href: '/reports', icon: FileSpreadsheet },
   { name: 'Setup', href: '/setup', icon: Settings },
 ];
 

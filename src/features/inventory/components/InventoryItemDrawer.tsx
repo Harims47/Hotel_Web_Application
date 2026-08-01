@@ -64,7 +64,7 @@ export const InventoryItemDrawer: React.FC<InventoryItemDrawerProps> = ({
       </div>
 
       {/* Body scroll area */}
-      <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4.5 scrollbar-thin">
+      <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-5 scrollbar-thin">
         
         {/* Core Stats widget */}
         <div className="bg-slate-50 border border-primary/5 rounded-2xl p-4 flex flex-col gap-2 leading-none">

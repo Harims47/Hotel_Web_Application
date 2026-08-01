@@ -610,7 +610,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
               {isCropping && (
                 <div className="absolute inset-0 bg-black/35 flex items-center justify-center z-10">
                   <div className="border border-dashed border-white/80 h-28 w-44 relative animate-scaleIn">
-                    <span className="absolute -top-4.5 left-0 bg-black/60 text-white text-[8px] px-1 rounded uppercase">
+                    <span className="absolute -top-5 left-0 bg-black/60 text-white text-[8px] px-1 rounded uppercase">
                       Aspect Ratio {cropRatio}
                     </span>
                     {/* Grid Lines */}
