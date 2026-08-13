@@ -67,26 +67,10 @@ export interface CRMState {
   createCampaign: (camp: Omit<MarketingCampaign, 'id' | 'status' | 'delivered' | 'opened' | 'redeemed' | 'revenue'>) => void;
 }
 
-const SEED_CUSTOMERS: Customer[] = [
-  { id: 'CST-601', name: 'Rajesh Kumar K.', phone: '9840911223', email: 'rajesh.k@gmail.com', photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=80&h=80&q=80', tier: 'Gold', points: 820, totalVisits: 28, avgSpend: 2940, lifetimeValue: 82400, preferredTable: 'Table 4 (Veg Ground)', favoriteDish: 'Sri Annapoorna Masala Dosa', lastVisit: '2026-07-28' },
-  { id: 'CST-602', name: 'Priya Muthuraman', phone: '9840922334', email: 'priya.m@gmail.com', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&h=80&q=80', tier: 'Platinum', points: 1420, totalVisits: 45, avgSpend: 1640, lifetimeValue: 74100, preferredTable: 'Table 12 (AC Hall)', favoriteDish: 'Ghee Pongal', lastVisit: '2026-07-29' },
-  { id: 'CST-603', name: 'Karthik Raja S.', phone: '9840933445', email: 'karthik.r@gmail.com', photo: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=80&h=80&q=80', tier: 'Silver', points: 410, totalVisits: 12, avgSpend: 1200, lifetimeValue: 14400, preferredTable: 'Table 2 (Veg Ground)', favoriteDish: 'Mini Tiffin', lastVisit: '2026-07-30' }
-];
-
-const SEED_COUPONS: CouponItem[] = [
-  { id: 'CPN-301', name: 'Welcome Dessert Offer', code: 'ANNADESSERT', discount: 10, expiryDate: '2026-08-15', status: 'Active' },
-  { id: 'CPN-302', name: 'Festival Lunch Voucher', code: 'PONGAL15', discount: 15, expiryDate: '2026-07-31', status: 'Active' }
-];
-
-const SEED_FEEDBACKS: FeedbackLog[] = [
-  { id: 'FDB-501', customerName: 'Rajesh Kumar K.', foodRating: 5, serviceRating: 4, ambienceRating: 5, valueRating: 4, comment: 'Excellent Masala Dosa, service was slightly slow during lunch rush.', date: '2026-07-28' },
-  { id: 'FDB-502', customerName: 'Priya Muthuraman', foodRating: 5, serviceRating: 5, ambienceRating: 5, valueRating: 5, comment: 'Loved the Ghee Pongal and filter coffee. Superb service!', date: '2026-07-29' }
-];
-
-const SEED_CAMPAIGNS: MarketingCampaign[] = [
-  { id: 'CMP-801', name: 'Weekend Family Special Discount', channel: 'WhatsApp', audience: 'Families segment', delivered: 180, opened: 160, redeemed: 48, revenue: 38400, status: 'Sent' },
-  { id: 'CMP-802', name: 'August Birthday Voucher Blast', channel: 'SMS', audience: 'August Birthdays', delivered: 85, opened: 72, redeemed: 12, revenue: 9800, status: 'Scheduled' }
-];
+const SEED_CUSTOMERS: Customer[] = [];
+const SEED_COUPONS: CouponItem[] = [];
+const SEED_FEEDBACKS: FeedbackLog[] = [];
+const SEED_CAMPAIGNS: MarketingCampaign[] = [];
 
 export const useCRMStore = create<CRMState>((set, get) => {
   // Sync state with local storage

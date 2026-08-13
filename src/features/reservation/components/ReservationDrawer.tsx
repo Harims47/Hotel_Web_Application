@@ -126,8 +126,6 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
           statusLabel = 'Occupied';
         } else if (t.status === 'reserved') {
           statusLabel = 'Reserved';
-        } else if (t.status === 'cleaning') {
-          statusLabel = '2 mins cleaning';
         }
 
         return {
@@ -620,7 +618,7 @@ export const ReservationDrawer: React.FC<ReservationDrawerProps> = ({
             
             <div className="flex flex-col gap-3.5 relative border-l border-primary/10 ml-3 pl-4 py-2">
               {mockVisitHistory.map((h, idx) => (
-                <div key={idx} className="bg-brandBg/20 border border-primary/5 rounded-xl p-3 flex flex-col gap-1.5 relative">
+                <div key={idx} className="bg-[#FFF8F2]/20 border border-primary/5 rounded-xl p-3 flex flex-col gap-1.5 relative">
                   {/* Timeline dot */}
                   <div className="absolute -left-[21px] top-4 w-2 h-2 rounded-full bg-primary border border-white" />
                   

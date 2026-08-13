@@ -4,16 +4,26 @@ import { DollarSign, Check, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 
 export const SalesReconciliation: React.FC = () => {
-  const { activeBranch } = useFinanceStore();
+  const { activeBranch, drawerShifts } = useFinanceStore();
 
   const [actualCash, setActualCash] = useState<number>(0);
   const [actualUpi, setActualUpi] = useState<number>(0);
   const [actualCard, setActualCard] = useState<number>(0);
 
-  // Expected POS calculations from seeds
-  const expectedCash = activeBranch === 'T. Nagar' ? 62000 : activeBranch === 'K.K. Nagar' ? 31000 : 42000;
-  const expectedUpi = activeBranch === 'T. Nagar' ? 84000 : activeBranch === 'K.K. Nagar' ? 42000 : 56000;
-  const expectedCard = activeBranch === 'T. Nagar' ? 24000 : activeBranch === 'K.K. Nagar' ? 12000 : 18000;
+  const openShift = drawerShifts.find((s) => s.status === 'Open');
+
+  // Expected POS calculations dynamically resolved from active cashier shift
+  const expectedCash = openShift 
+    ? openShift.expectedClosing 
+    : (activeBranch === 'T. Nagar' ? 62000 : activeBranch === 'K.K. Nagar' ? 31000 : 42000);
+    
+  const expectedUpi = openShift 
+    ? (openShift.upiReceived || 0) 
+    : (activeBranch === 'T. Nagar' ? 84000 : activeBranch === 'K.K. Nagar' ? 42000 : 56000);
+    
+  const expectedCard = openShift 
+    ? (openShift.cardReceived || 0) 
+    : (activeBranch === 'T. Nagar' ? 24000 : activeBranch === 'K.K. Nagar' ? 12000 : 18000);
   
   const totalExpected = expectedCash + expectedUpi + expectedCard;
   

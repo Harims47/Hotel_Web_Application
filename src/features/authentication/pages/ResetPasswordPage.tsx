@@ -109,7 +109,7 @@ export const ResetPasswordPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-brandBg items-center justify-center p-6 md:p-12 font-sans select-none">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F2] items-center justify-center p-6 md:p-12 font-sans select-none">
       
       {/* Absolute Logo */}
       <div className="absolute top-8 left-8 hidden md:block">
@@ -167,7 +167,7 @@ export const ResetPasswordPage: React.FC = () => {
 
                 {/* Password Strength Indicator */}
                 {passwordValue.length > 0 && (
-                  <div className="flex flex-col gap-2 p-3 bg-brandBg/30 rounded-2xl border border-primary/5">
+                  <div className="flex flex-col gap-2 p-3 bg-[#FFF8F2]/30 rounded-2xl border border-primary/5">
                     <div className="flex justify-between items-center text-[10px] font-extrabold">
                       <span className="text-textColor-muted uppercase tracking-wider">Strength:</span>
                       <span className={`${strengthMeta.text} uppercase tracking-wider`}>

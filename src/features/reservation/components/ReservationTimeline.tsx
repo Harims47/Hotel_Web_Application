@@ -81,7 +81,7 @@ export const ReservationTimeline: React.FC<ReservationTimelineProps> = ({
                       <div 
                         key={res.id}
                         onClick={() => onSelectReservation(res)}
-                        className="bg-brandBg/25 border border-primary/10 hover:border-primary/30 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:shadow-premium cursor-pointer relative"
+                        className="bg-[#FFF8F2]/25 border border-primary/10 hover:border-primary/30 rounded-xl p-3.5 flex flex-col gap-2 transition-all hover:shadow-premium cursor-pointer relative"
                       >
                         {/* VIP, celebration tags bar */}
                         {(res.isVIP || res.isBirthday || res.isAnniversary) && (

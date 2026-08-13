@@ -68,7 +68,7 @@ export const WaitlistQueue: React.FC<WaitlistQueueProps> = ({
             return (
               <div 
                 key={item.id}
-                className="bg-brandBg/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-2.5 transition-all hover:shadow-premium"
+                className="bg-[#FFF8F2]/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-2.5 transition-all hover:shadow-premium"
               >
                 <div className="flex justify-between items-start">
                   <div>

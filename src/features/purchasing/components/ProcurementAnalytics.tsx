@@ -7,9 +7,9 @@ export const ProcurementAnalytics: React.FC = () => {
 
   const totalSpend = activeBranch === 'T. Nagar' ? 84000 : activeBranch === 'K.K. Nagar' ? 42000 : 56000;
   const categoriesSplit = [
-    { name: 'Dairy (Milk, Curd, Ghee)', value: Math.round(totalSpend * 0.40), pct: 40, color: '#FC8019' },
+    { name: 'Dairy (Milk, Curd, Ghee)', value: Math.round(totalSpend * 0.40), pct: 40, color: '#DC2626' },
     { name: 'Fresh Produce (Tomatoes, Potatoes)', value: Math.round(totalSpend * 0.35), pct: 35, color: '#22C55E' },
-    { name: 'Spices & Raw Grains', value: Math.round(totalSpend * 0.15), pct: 15, color: '#FF9F43' },
+    { name: 'Spices & Raw Grains', value: Math.round(totalSpend * 0.15), pct: 15, color: '#F59E0B' },
     { name: 'Packaging Parcel boxes', value: Math.round(totalSpend * 0.10), pct: 10, color: '#EF4444' }
   ];
 

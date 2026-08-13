@@ -7,9 +7,9 @@ export const CRMAnalytics: React.FC = () => {
 
   const totalClients = activeBranch === 'T. Nagar' ? 1800 : activeBranch === 'K.K. Nagar' ? 840 : 1240;
   const segments = [
-    { name: 'Regular Diners (Local)', count: Math.round(totalClients * 0.40), pct: 40, color: '#FC8019', desc: 'Frequent solo or small group visitors.' },
+    { name: 'Regular Diners (Local)', count: Math.round(totalClients * 0.40), pct: 40, color: '#DC2626', desc: 'Frequent solo or small group visitors.' },
     { name: 'Family Diners', count: Math.round(totalClients * 0.28), pct: 28, color: '#22C55E', desc: 'High weekend footfall, average bill +18%.' },
-    { name: 'Corporate Staff', count: Math.round(totalClients * 0.18), pct: 18, color: '#FF9F43', desc: 'Weekday lunch rush and coffee tables.' },
+    { name: 'Corporate Staff', count: Math.round(totalClients * 0.18), pct: 18, color: '#F59E0B', desc: 'Weekday lunch rush and coffee tables.' },
     { name: 'Tourists & Transit travelers', count: Math.round(totalClients * 0.14), pct: 14, color: '#EF4444', desc: 'High seasonal dinner visits.' }
   ];
 

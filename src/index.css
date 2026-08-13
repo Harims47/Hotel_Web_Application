@@ -4,19 +4,54 @@
 
 @layer base {
   :root {
-    --color-primary: 252 128 25; /* #FC8019 */
-    --color-secondary: 255 159 67; /* #FF9F43 */
-    --color-success: 34 197 94; /* #22C55E */
-    --color-danger: 239 68 68; /* #EF4444 */
+    --color-primary: 220 38 38; /* #dc2626 */
+    --color-primary-light: 239 68 68; /* #ef4444 */
+    --color-primary-dark: 185 28 28; /* #b91c1c */
+
+    --color-secondary: 255 159 67; /* #F59E0B */
+    --color-secondary-light: 255 178 105; /* #FBBF24 */
+    --color-secondary-dark: 230 132 39; /* #D97706 */
+
+    --color-success: 16 185 129; /* #10b981 */
+    --color-success-light: 52 211 153;
+    --color-success-dark: 4 120 87;
+
+    --color-danger: 244 63 94; /* #f43f5e */
+    --color-danger-light: 251 113 133;
+    --color-danger-dark: 225 29 72;
+
     --color-background: 255 248 242; /* #FFF8F2 */
-    --color-surface: 255 255 255; /* #FFFFFF */
+    --color-background-alt: 253 243 233; /* #fdf3e9 */
+    
+    --color-surface: 255 255 255; /* #ffffff */
+    --color-surface-alt: 250 245 240; /* #FAF5F0 */
+
     --color-text: 31 41 55; /* #1F2937 */
+    --color-text-muted: 107 114 128; /* #6B7280 */
+    --color-text-light: 156 163 175; /* #9CA3AF */
+
+    --color-border: 243 223 203; /* #f3dfcb */
+  }
+
+  html.dark {
+    --color-background: 2 6 23; /* #020617 (slate-950) */
+    --color-background-alt: 15 23 42; /* #0f172a (slate-900) */
+    
+    --color-surface: 15 23 42; /* #0f172a */
+    --color-surface-alt: 30 41 59; /* #1e293b (slate-800) */
+
+    --color-text: 248 250 252; /* #f8fafc */
+    --color-text-muted: 148 163 184; /* #94a3b8 */
+    --color-text-light: 100 116 139; /* #64748b */
+
+    --color-border: 30 41 59; /* #1e293b */
   }
 
   body {
-    background-color: #FFF8F2;
-    color: #1F2937;
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text));
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
@@ -37,11 +72,11 @@
   }
 
   .text-glow {
-    text-shadow: 0 0 10px rgba(252, 128, 25, 0.3);
+    text-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
   }
 
   .border-glow {
-    box-shadow: 0 0 15px 0px rgba(252, 128, 25, 0.1);
+    box-shadow: 0 0 15px 0px rgba(220, 38, 38, 0.1);
   }
 
   .shimmer {
@@ -85,11 +120,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(252, 128, 25, 0.15);
+  background: rgba(220, 38, 38, 0.15);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(252, 128, 25, 0.35);
+  background: rgba(220, 38, 38, 0.35);
 }
 
 /* Custom micro-animations for POS click fly-away interactions */
@@ -107,10 +142,10 @@
 
 @keyframes pulse-subtle {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(252, 128, 25, 0.4);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(252, 128, 25, 0);
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
   }
 }
 .animate-pulse-subtle {

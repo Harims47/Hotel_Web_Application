@@ -236,8 +236,6 @@ export const FloorTablesTab: React.FC = () => {
         return 'border-danger bg-danger/10 text-danger-dark hover:bg-danger/15';
       case 'reserved':
         return 'border-secondary bg-secondary/10 text-secondary-dark hover:bg-secondary/15';
-      case 'cleaning':
-        return 'border-blue-500 bg-blue-500/10 text-blue-600 hover:bg-blue-500/15';
       default:
         return 'border-primary/10 bg-white text-textColor';
     }
@@ -249,7 +247,7 @@ export const FloorTablesTab: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-primary/5 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {floors.map((f) => (
-            <div key={f.id} className="flex items-center gap-1 bg-brandBg/30 rounded-xl px-2 py-1 border border-primary/5">
+            <div key={f.id} className="flex items-center gap-1 bg-[#FFF8F2]/30 rounded-xl px-2 py-1 border border-primary/5">
               <button
                 onClick={() => {
                   setActiveFloorId(f.id);
@@ -373,7 +371,7 @@ export const FloorTablesTab: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
         {/* Interactive Grid Canvas (3/4 column) */}
         <div className="lg:col-span-3 flex flex-col gap-1.5">
-          <div className="bg-brandBg/20 text-[10px] text-textColor-muted font-bold px-3 py-1.5 rounded-xl border border-primary/5 flex justify-between">
+          <div className="bg-[#FFF8F2]/20 text-[10px] text-textColor-muted font-bold px-3 py-1.5 rounded-xl border border-primary/5 flex justify-between">
             <span>Canvas Viewport: Left-click and Drag table to reposition. {isPanningMode ? 'Panning Active.' : 'Shift+Drag to pan.'}</span>
             <span>Dimensions: 800 x 500 px</span>
           </div>
@@ -538,7 +536,7 @@ export const FloorTablesTab: React.FC = () => {
                   Initial Status Code
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
-                  {(['available', 'occupied', 'reserved', 'cleaning'] as const).map((s) => (
+                  {(['available', 'occupied', 'reserved'] as const).map((s) => (
                     <button
                       key={s}
                       onClick={() => handleTablePropChange('status', s)}
@@ -582,7 +580,7 @@ export const FloorTablesTab: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="py-10 text-center flex flex-col items-center justify-center gap-2 border border-dashed border-primary/10 rounded-2xl bg-brandBg/5">
+            <div className="py-10 text-center flex flex-col items-center justify-center gap-2 border border-dashed border-primary/10 rounded-2xl bg-[#FFF8F2]/5">
               <Users className="w-8 h-8 text-textColor-light/50" />
               <p className="text-[11px] text-textColor-muted font-bold leading-relaxed max-w-[150px]">
                 Click on any table in the canvas designer to edit its coordinates, geometry, or duplicate parameters.

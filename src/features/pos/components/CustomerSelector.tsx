@@ -48,7 +48,7 @@ export const CustomerSelector: React.FC = () => {
       </div>
 
       {/* Compact Selector Tabs */}
-      <div className="flex gap-1 p-0.5 rounded-lg bg-brandBg/60 border border-primary/5">
+      <div className="flex gap-1 p-0.5 rounded-lg bg-[#FFF8F2]/60 border border-primary/5">
         {(['walk-in', 'existing', 'new'] as const).map((t) => (
           <button
             key={t}

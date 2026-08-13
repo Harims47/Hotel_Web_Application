@@ -120,7 +120,7 @@ export const StockAuditView: React.FC = () => {
             {audits.slice().reverse().map((aud) => {
               const item = items.find((i) => i.id === aud.itemId);
               return (
-                <div key={aud.id} className="bg-brandBg/25 border border-primary/5 rounded-xl p-3 flex flex-col gap-1.5">
+                <div key={aud.id} className="bg-[#FFF8F2]/25 border border-primary/5 rounded-xl p-3 flex flex-col gap-1.5">
                   <div className="flex justify-between items-center text-[10px] font-bold">
                     <span className="font-extrabold text-slate-800">{item?.name}</span>
                     <span className="text-textColor-light">{aud.date}</span>

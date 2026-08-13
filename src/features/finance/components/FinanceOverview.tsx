@@ -3,18 +3,48 @@ import { useFinanceStore } from '../store/financeStore';
 import { Calendar, Users, Award, ShieldAlert, Clock, Star, Landmark, DollarSign, ArrowUpRight, TrendingUp, Sun, Target } from 'lucide-react';
 
 export const FinanceOverview: React.FC = () => {
-  const { expenses, supplierInvoices, drawerShifts, activeBranch, setActiveTab } = useFinanceStore();
+  const { expenses, supplierInvoices, drawerShifts, setActiveTab } = useFinanceStore();
 
-  // Seeded math parameters for branch analysis
-  const revenue = activeBranch === 'T. Nagar' ? 185000 : activeBranch === 'K.K. Nagar' ? 95000 : 124850;
-  const foodCost = Math.round(revenue * 0.28);
-  const salaries = Math.round(revenue * 0.16);
-  const netProfit = Math.round(revenue - foodCost - salaries - 12000);
-  const netMargin = ((netProfit / revenue) * 100).toFixed(1);
+  // ── Live POS transaction aggregation ──────────────────────────────────────
+  // Read all completed POS orders from the shared localStorage key.
+  // This is the single source of truth — no manual re-entry, no mock numbers.
+  const recentOrders: any[] = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('dineflow_recent_orders') || '[]');
+    } catch { return []; }
+  })();
+
+  // Only completed (paid) orders count as revenue
+  const completedOrders = recentOrders.filter((o: any) => o.status === 'completed');
+
+  const revenue = completedOrders.reduce((sum: number, o: any) => sum + (o.total || 0), 0);
+  const cashSales = completedOrders
+    .filter((o: any) => (o.financeChannel || o.paymentMethod || '').toLowerCase() === 'cash')
+    .reduce((sum: number, o: any) => sum + (o.total || 0), 0);
+  const upiSales = completedOrders
+    .filter((o: any) => (o.financeChannel || o.paymentMethod || '').toLowerCase() === 'upi')
+    .reduce((sum: number, o: any) => sum + (o.total || 0), 0);
+  const cardSales = completedOrders
+    .filter((o: any) => (o.financeChannel || o.paymentMethod || '').toLowerCase() === 'card')
+    .reduce((sum: number, o: any) => sum + (o.total || 0), 0);
+
+  // Active shift — for cash drawer display
+  const openShift = drawerShifts.find(s => s.status === 'Open');
+  const drawerCash = openShift
+    ? openShift.openingBalance + (openShift.cashReceived || 0) - (openShift.cashPaid || 0)
+    : 0;
+
+  // Expense totals from approved expenses
+  const totalExpenses = expenses
+    .filter(e => e.status === 'Approved')
+    .reduce((sum, e) => sum + e.amount, 0);
+
+  // Net margin estimate (simple: revenue - COGS 28% - Salaries 16% - fixed expenses)
+  const netProfit = Math.max(0, revenue - Math.round(revenue * 0.28) - Math.round(revenue * 0.16) - totalExpenses);
+  const netMargin = revenue > 0 ? ((netProfit / revenue) * 100).toFixed(1) : '0.0';
 
   // Supplier alerts
   const overdueInvoices = supplierInvoices.filter(i => i.status === 'Overdue');
-  const upcomingInvoices = supplierInvoices.filter(i => i.status === 'Unpaid');
 
   // Closing checklist
   const closingChecklist = [
@@ -48,20 +78,22 @@ export const FinanceOverview: React.FC = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="bg-slate-50 border border-primary/5 rounded-xl p-3.5 flex flex-col justify-between min-h-[82px] cursor-pointer hover:bg-primary/5 transition-all" onClick={() => setActiveTab('reconciliation')}>
-            <h4 className="text-xl font-black text-slate-800 leading-none">₹{revenue.toLocaleString()}</h4>
+            <h4 className="text-xl font-black text-slate-800 leading-none">₹{Math.round(revenue).toLocaleString()}</h4>
             <span className="text-[8px] font-black uppercase text-textColor-muted mt-1 block">Net Revenue Sales</span>
-            <span className="text-[7.5px] font-black text-success uppercase tracking-wider block mt-1">▲ +12% vs Yes.</span>
+            <span className="text-[7.5px] font-black text-success uppercase tracking-wider block mt-1">
+              {completedOrders.length} completed order{completedOrders.length !== 1 ? 's' : ''}
+            </span>
           </div>
 
           <div className="bg-slate-50 border border-primary/5 rounded-xl p-3.5 flex flex-col justify-between min-h-[82px] cursor-pointer hover:bg-primary/5 transition-all" onClick={() => setActiveTab('cash')}>
-            <h4 className="text-xl font-black text-slate-800 leading-none">₹69,150</h4>
+            <h4 className="text-xl font-black text-slate-800 leading-none">₹{Math.round(drawerCash).toLocaleString()}</h4>
             <span className="text-[8px] font-black uppercase text-textColor-muted mt-1 block">Cash in Drawer</span>
-            <span className="text-[7.5px] font-bold text-textColor-light block mt-1">Closing count</span>
+            <span className="text-[7.5px] font-bold text-textColor-light block mt-1">{openShift ? `Active: ${openShift.shift}` : 'No open shift'}</span>
           </div>
 
           <div className="bg-slate-50 border border-primary/5 rounded-xl p-3.5 flex flex-col justify-between min-h-[82px] cursor-pointer hover:bg-primary/5 transition-all" onClick={() => setActiveTab('expenses')}>
-            <h4 className="text-xl font-black text-danger leading-none">₹{foodCost.toLocaleString()}</h4>
-            <span className="text-[8px] font-black uppercase text-textColor-muted mt-1 block">Today's Expenses</span>
+            <h4 className="text-xl font-black text-danger leading-none">₹{totalExpenses.toLocaleString()}</h4>
+            <span className="text-[8px] font-black uppercase text-textColor-muted mt-1 block">Approved Expenses</span>
             <span className="text-[7.5px] font-bold text-textColor-light block mt-1">COGS & OPEX log</span>
           </div>
 
@@ -203,19 +235,28 @@ export const FinanceOverview: React.FC = () => {
           <div className="flex flex-col gap-3 text-[9px] font-bold text-textColor-light uppercase tracking-wider">
             <div className="flex justify-between items-center">
               <span>UPI Payments</span>
-              <span className="text-slate-805 font-black">₹{Math.round(revenue * 0.42).toLocaleString()} (42%)</span>
+              <span className="text-slate-805 font-black">
+                ₹{Math.round(upiSales).toLocaleString()}
+                {revenue > 0 ? ` (${Math.round((upiSales / revenue) * 100)}%)` : ' (0%)'}
+              </span>
             </div>
             <div className="flex justify-between items-center border-t border-primary/5 pt-2">
               <span>Cash Register</span>
-              <span className="text-slate-805 font-black">₹{Math.round(revenue * 0.35).toLocaleString()} (35%)</span>
+              <span className="text-slate-805 font-black">
+                ₹{Math.round(cashSales).toLocaleString()}
+                {revenue > 0 ? ` (${Math.round((cashSales / revenue) * 100)}%)` : ' (0%)'}
+              </span>
             </div>
             <div className="flex justify-between items-center border-t border-primary/5 pt-2">
               <span>Card Terminals</span>
-              <span className="text-slate-805 font-black">₹{Math.round(revenue * 0.15).toLocaleString()} (15%)</span>
+              <span className="text-slate-805 font-black">
+                ₹{Math.round(cardSales).toLocaleString()}
+                {revenue > 0 ? ` (${Math.round((cardSales / revenue) * 100)}%)` : ' (0%)'}
+              </span>
             </div>
             <div className="flex justify-between items-center border-t border-primary/5 pt-2">
-              <span>Swiggy & Zomato</span>
-              <span className="text-slate-805 font-black">₹{Math.round(revenue * 0.08).toLocaleString()} (8%)</span>
+              <span>Total Verified</span>
+              <span className="text-primary font-black">₹{Math.round(revenue).toLocaleString()}</span>
             </div>
           </div>
         </div>

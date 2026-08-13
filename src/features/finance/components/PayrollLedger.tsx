@@ -6,9 +6,9 @@ export const PayrollLedger: React.FC = () => {
   const { activeBranch } = useFinanceStore();
 
   const payrollBreakdown = [
-    { department: 'Kitchen Unit', staffCount: 8, salary: 145000, color: '#FC8019', pct: 45 },
+    { department: 'Kitchen Unit', staffCount: 8, salary: 145000, color: '#DC2626', pct: 45 },
     { department: 'Service Waiters', staffCount: 14, salary: 98000, color: '#22C55E', pct: 30 },
-    { department: 'Billing Cashiers', staffCount: 2, salary: 50000, color: '#FF9F43', pct: 15 },
+    { department: 'Billing Cashiers', staffCount: 2, salary: 50000, color: '#F59E0B', pct: 15 },
     { department: 'Cleaning Crew', staffCount: 4, salary: 28000, color: '#EF4444', pct: 10 }
   ];
 

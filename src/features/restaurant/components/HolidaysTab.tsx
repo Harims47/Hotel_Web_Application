@@ -177,7 +177,7 @@ export const HolidaysTab: React.FC = () => {
           </div>
         );
       } else {
-        cells.push(<div key={i} className="min-h-[72px] border border-primary/5 bg-brandBg/10" />);
+        cells.push(<div key={i} className="min-h-[72px] border border-primary/5 bg-[#FFF8F2]/10" />);
       }
     }
     return cells;
@@ -253,7 +253,7 @@ export const HolidaysTab: React.FC = () => {
             {holidays.map((h) => (
               <div
                 key={h.id}
-                className="flex items-center justify-between p-2.5 rounded-xl border border-primary/5 hover:border-primary/15 transition-all bg-brandBg/10 group"
+                className="flex items-center justify-between p-2.5 rounded-xl border border-primary/5 hover:border-primary/15 transition-all bg-[#FFF8F2]/10 group"
               >
                 <div>
                   <p className="text-xs font-bold text-textColor leading-tight">{h.name}</p>

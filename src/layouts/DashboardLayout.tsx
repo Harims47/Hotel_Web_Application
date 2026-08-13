@@ -8,7 +8,7 @@ export const DashboardLayout: React.FC = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-brandBg select-none">
+    <div className="flex h-screen overflow-hidden bg-[#FFF8F2] select-none">
       {/* Sidebar drawer panel */}
       <Sidebar 
         isOpen={isMobileMenuOpen} 
@@ -27,7 +27,7 @@ export const DashboardLayout: React.FC = () => {
         />
 
         {/* Dynamic page container routing viewports */}
-        <main className="flex-1 overflow-y-auto bg-brandBg focus:outline-none">
+        <main className="flex-1 overflow-y-auto bg-[#FFF8F2] focus:outline-none">
           <Outlet />
         </main>
       </div>

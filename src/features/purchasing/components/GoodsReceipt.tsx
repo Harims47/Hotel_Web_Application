@@ -27,6 +27,10 @@ export const GoodsReceipt: React.FC = () => {
       toast.error('Please enter a batch number.');
       return;
     }
+    if (!receivedQty || receivedQty <= 0) {
+      toast.error('Received quantity must be greater than 0.');
+      return;
+    }
     if (!activePo) return;
 
     receiveGoods({

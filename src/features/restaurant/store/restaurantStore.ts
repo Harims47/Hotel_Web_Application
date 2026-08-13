@@ -151,7 +151,7 @@ const DEFAULT_TABLES: { [floorId: string]: TableConfig[] } = {
       currentGuestPhone: '9876543210'
     },
     { id: 't1-4', number: 'Table 4', capacity: 6, shape: 'large-family', status: 'available', x: 80, y: 220 },
-    { id: 't1-5', number: 'Table 5', capacity: 2, shape: 'bar-counter', status: 'cleaning', x: 280, y: 220 },
+    { id: 't1-5', number: 'Table 5', capacity: 2, shape: 'bar-counter', status: 'available', x: 280, y: 220 },
     { id: 't1-6', number: 'Table 6', capacity: 8, shape: 'private-cabin', status: 'available', x: 440, y: 220 },
   ],
   'floor-2': [

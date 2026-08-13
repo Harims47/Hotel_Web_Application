@@ -2,12 +2,6 @@ import React from 'react';
 import { useCRMStore } from '../store/crmStore';
 import { CRMOverview } from '../components/CRMOverview';
 import { CustomersDirectory } from '../components/CustomersDirectory';
-import { CustomerProfileDetails } from '../components/CustomerProfileDetails';
-import { LoyaltyProgram } from '../components/LoyaltyProgram';
-import { RewardsCoupons } from '../components/RewardsCoupons';
-import { ReservationsHistory } from '../components/ReservationsHistory';
-import { OrdersHistory } from '../components/OrdersHistory';
-import { CustomerFeedback } from '../components/CustomerFeedback';
 import { MarketingCampaigns } from '../components/MarketingCampaigns';
 import { CRMAnalytics } from '../components/CRMAnalytics';
 import { CRMReports } from '../components/CRMReports';
@@ -27,17 +21,8 @@ export const CRMManagementPage: React.FC = () => {
   const goldAndUpCount = customers.filter(c => c.tier === 'Gold' || c.tier === 'Platinum' || c.tier === 'Diamond').length;
 
   const tabs = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'customers', label: 'Customers' },
-    { id: 'profile', label: 'Customer Profile' },
-    { id: 'loyalty', label: 'Loyalty Program' },
-    { id: 'coupons', label: 'Rewards & Coupons' },
-    { id: 'reservations', label: 'Reservations History' },
-    { id: 'orders', label: 'Order History' },
-    { id: 'feedback', label: 'Feedback & Ratings' },
-    { id: 'campaigns', label: 'Campaigns' },
-    { id: 'analytics', label: 'Customer Analytics' },
-    { id: 'reports', label: 'Reports' }
+    { id: 'overview', label: 'CRM Overview' },
+    { id: 'customers', label: 'Guest Directory' }
   ];
 
   const handleSync = () => {
@@ -132,15 +117,6 @@ export const CRMManagementPage: React.FC = () => {
       <div className="flex-1">
         {activeTab === 'overview' && <CRMOverview />}
         {activeTab === 'customers' && <CustomersDirectory />}
-        {activeTab === 'profile' && <CustomerProfileDetails />}
-        {activeTab === 'loyalty' && <LoyaltyProgram />}
-        {activeTab === 'coupons' && <RewardsCoupons />}
-        {activeTab === 'reservations' && <ReservationsHistory />}
-        {activeTab === 'orders' && <OrdersHistory />}
-        {activeTab === 'feedback' && <CustomerFeedback />}
-        {activeTab === 'campaigns' && <MarketingCampaigns />}
-        {activeTab === 'analytics' && <CRMAnalytics />}
-        {activeTab === 'reports' && <CRMReports />}
       </div>
 
     </div>

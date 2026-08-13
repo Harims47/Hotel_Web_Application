@@ -48,7 +48,7 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-brandBg items-center justify-center p-6 md:p-12 font-sans select-none">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F2] items-center justify-center p-6 md:p-12 font-sans select-none">
       
       {/* Absolute Logo */}
       <div className="absolute top-8 left-8 hidden md:block">

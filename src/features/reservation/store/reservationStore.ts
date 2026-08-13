@@ -244,7 +244,7 @@ export const useReservationStore = create<ReservationState>((set, get) => {
               'Hari'
             );
           } else if ((status === 'completed' || status === 'cancelled' || status === 'no-show') && res.tableId) {
-            useTableStore.getState().markCleaning(res.floorId, res.tableId);
+            useTableStore.getState().markAvailable(res.floorId, res.tableId);
           } else if (status === 'confirmed' && res.tableId && prevStatus !== 'confirmed') {
             useTableStore.getState().reserveTable(
               res.floorId,
@@ -331,7 +331,7 @@ export const useReservationStore = create<ReservationState>((set, get) => {
       const updated = get().reservations.map((res) => {
         if (res.id === id) {
           if (res.tableId) {
-            useTableStore.getState().markCleaning(res.floorId, res.tableId);
+            useTableStore.getState().markAvailable(res.floorId, res.tableId);
           }
           return { ...res, status: 'cancelled' as const };
         }

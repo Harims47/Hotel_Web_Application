@@ -40,10 +40,7 @@ export const POSLeftPanel: React.FC = () => {
   const activeFloorTables = activeFloorId ? tablesMap[activeFloorId] || [] : [];
 
   const handleTableSelect = (table: TableConfig) => {
-    if (table.status === 'cleaning') {
-      toast.warning('Table is currently being cleaned');
-      return;
-    }
+
     setOrderType('dine-in');
     setSelectedTableId(table.id);
   };
@@ -78,8 +75,6 @@ export const POSLeftPanel: React.FC = () => {
         return 'border-danger/35 bg-danger/5 text-danger-dark hover:bg-danger/10 hover:border-danger/50 shadow-sm';
       case 'reserved':
         return 'border-secondary/35 bg-secondary/5 text-secondary-dark hover:bg-secondary/10 hover:border-secondary/50';
-      case 'cleaning':
-        return 'border-blue-500/25 bg-blue-500/5 text-blue-600';
       default:
         return 'border-primary/10 bg-white text-textColor';
     }
@@ -92,7 +87,7 @@ export const POSLeftPanel: React.FC = () => {
   return (
     <div className="bg-white rounded-2xl border border-primary/10 shadow-premium flex flex-col h-[calc(100vh-10rem)] select-none relative overflow-hidden">
       {/* Switcher Tab Headers */}
-      <div className="grid grid-cols-3 border-b border-primary/5 p-1 bg-brandBg/20 rounded-t-2xl">
+      <div className="grid grid-cols-3 border-b border-primary/5 p-1 bg-[#FFF8F2]/20 rounded-t-2xl">
         <button
           onClick={() => setActiveTab('tables')}
           className={`py-2 text-[10px] uppercase tracking-wider font-extrabold rounded-xl transition-all flex flex-col items-center gap-1 outline-none ${
@@ -138,7 +133,7 @@ export const POSLeftPanel: React.FC = () => {
                   className={`px-3 py-1.5 rounded-lg text-[9px] font-extrabold uppercase shrink-0 transition-colors ${
                     activeFloorId === f.id
                       ? 'bg-primary/10 text-primary border border-primary/20 animate-pulse-subtle'
-                      : 'border border-primary/5 bg-brandBg/10 text-textColor-muted hover:text-primary'
+                      : 'border border-primary/5 bg-[#FFF8F2]/10 text-textColor-muted hover:text-primary'
                   }`}
                 >
                   {f.name}
@@ -193,7 +188,7 @@ export const POSLeftPanel: React.FC = () => {
             {heldCarts.map((h) => (
               <div
                 key={h.id}
-                className="p-3 border border-primary/5 rounded-xl bg-brandBg/15 flex items-center justify-between group"
+                className="p-3 border border-primary/5 rounded-xl bg-[#FFF8F2]/15 flex items-center justify-between group"
               >
                 <div>
                   <p className="text-xs font-bold text-textColor">{h.label}</p>
@@ -234,7 +229,7 @@ export const POSLeftPanel: React.FC = () => {
             {recentOrders.map((o) => (
               <div
                 key={o.id}
-                className="p-3 border border-primary/5 rounded-xl bg-brandBg/15 flex items-center justify-between group"
+                className="p-3 border border-primary/5 rounded-xl bg-[#FFF8F2]/15 flex items-center justify-between group"
               >
                 <div>
                   <div className="flex items-center gap-1.5 leading-none">
@@ -273,7 +268,7 @@ export const POSLeftPanel: React.FC = () => {
       {viewTableInfo && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-white rounded-2xl border border-primary/10 shadow-premium w-full max-w-sm overflow-hidden animate-scaleIn flex flex-col">
-            <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10">
+            <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-[#FFF8F2]/10">
               <div>
                 <h4 className="text-xs font-extrabold text-textColor">Table Details</h4>
                 <p className="text-[9px] font-extrabold text-primary uppercase mt-0.5">
@@ -318,7 +313,7 @@ export const POSLeftPanel: React.FC = () => {
                 <span className="text-primary font-extrabold text-sm">₹480.00</span>
               </div>
 
-              <div className="flex flex-col gap-1.5 mt-1 bg-brandBg/20 p-3 rounded-xl border border-primary/5">
+              <div className="flex flex-col gap-1.5 mt-1 bg-[#FFF8F2]/20 p-3 rounded-xl border border-primary/5">
                 <span className="text-[9px] font-extrabold uppercase text-textColor-muted tracking-wider block">
                   Last Dispatched Orders
                 </span>

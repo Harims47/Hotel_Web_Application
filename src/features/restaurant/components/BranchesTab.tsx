@@ -178,7 +178,7 @@ export const BranchesTab: React.FC = () => {
               </div>
 
               {/* Branch KPIs Grid */}
-              <div className="grid grid-cols-3 gap-2 mt-3.5 bg-brandBg/25 p-2 rounded-xl border border-primary/5 text-center">
+              <div className="grid grid-cols-3 gap-2 mt-3.5 bg-[#FFF8F2]/25 p-2 rounded-xl border border-primary/5 text-center">
                 <div>
                   <p className="text-[8px] font-extrabold text-textColor-light uppercase tracking-wider">
                     Tables

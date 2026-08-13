@@ -169,7 +169,7 @@ export const FoodItemsList: React.FC<FoodItemsListProps> = ({
         {filteredItems.length > 0 && (
           <button
             onClick={handleSelectAll}
-            className="px-2.5 border border-primary/10 hover:border-primary/20 bg-brandBg/30 hover:bg-primary/5 text-[9px] font-extrabold text-textColor-muted rounded-lg transition-colors leading-none"
+            className="px-2.5 border border-primary/10 hover:border-primary/20 bg-[#FFF8F2]/30 hover:bg-primary/5 text-[9px] font-extrabold text-textColor-muted rounded-lg transition-colors leading-none"
           >
             {selectedIds.length === filteredItems.length ? 'Clear Select' : 'Select All'}
           </button>
@@ -194,7 +194,7 @@ export const FoodItemsList: React.FC<FoodItemsListProps> = ({
               >
                 
                 {/* Image layout container (large image first!) */}
-                <div className="relative w-full h-36 bg-brandBg/25 overflow-hidden shrink-0">
+                <div className="relative w-full h-36 bg-[#FFF8F2]/25 overflow-hidden shrink-0">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -303,7 +303,7 @@ export const FoodItemsList: React.FC<FoodItemsListProps> = ({
                       <Clock className="w-3.5 h-3.5 text-textColor-light" />
                       <span>{item.prepTime} mins</span>
                     </div>
-                    <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 bg-brandBg/60 rounded text-textColor-light border border-primary/5">
+                    <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 bg-[#FFF8F2]/60 rounded text-textColor-light border border-primary/5">
                       {getCategoryName(item.category)}
                     </span>
                   </div>
@@ -327,7 +327,7 @@ export const FoodItemsList: React.FC<FoodItemsListProps> = ({
       {/* 5. Bulk Operations Control Bar (Pops up when ids > 0) */}
       {/* ======================================================== */}
       {selectedIds.length > 0 && (
-        <div className="absolute bottom-0 left-0 right-0 bg-brandBg border-t border-primary/10 shadow-premium p-3 flex flex-col gap-2 z-30 animate-slideUp select-none">
+        <div className="absolute bottom-0 left-0 right-0 bg-[#FFF8F2] border-t border-primary/10 shadow-premium p-3 flex flex-col gap-2 z-30 animate-slideUp select-none">
           <div className="flex justify-between items-center px-1">
             <span className="text-[10px] font-black text-textColor uppercase tracking-wider">
               Bulk Editor selected ({selectedIds.length} items)

@@ -51,6 +51,8 @@ export interface POSOrder {
   total: number;
   status: 'kot_placed' | 'billed' | 'completed';
   timestamp: string;
+  paymentMethod?: string;      // Original UI method: 'UPI' | 'PhonePe' | 'GPay' | 'Paytm' | 'Cash' | 'Card'
+  financeChannel?: 'cash' | 'upi' | 'card'; // Normalized Finance channel (PhonePe/GPay/Paytm → 'upi')
   customerInfo: {
     type: 'walk-in' | 'existing' | 'new';
     name: string;

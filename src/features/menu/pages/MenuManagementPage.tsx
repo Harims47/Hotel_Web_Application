@@ -158,14 +158,14 @@ export const MenuManagementPage: React.FC = () => {
           {/* Import */}
           <button
             onClick={handleImportMock}
-            className="h-9 px-3 border border-primary/10 hover:border-primary/20 bg-brandBg/40 hover:bg-primary/5 text-textColor-light hover:text-primary text-[10px] font-black uppercase rounded-lg flex items-center gap-1.5 transition-colors outline-none"
+            className="h-9 px-3 border border-primary/10 hover:border-primary/20 bg-[#FFF8F2]/40 hover:bg-primary/5 text-textColor-light hover:text-primary text-[10px] font-black uppercase rounded-lg flex items-center gap-1.5 transition-colors outline-none"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Import Excel</span>
           </button>
 
           {/* Export selectors */}
-          <div className="flex border border-primary/10 rounded-lg p-0.5 bg-brandBg/40 select-none">
+          <div className="flex border border-primary/10 rounded-lg p-0.5 bg-[#FFF8F2]/40 select-none">
             <button
               onClick={() => handleExportMock('xls')}
               className="h-8 px-2 text-[9px] font-extrabold text-textColor-muted hover:text-primary hover:bg-white rounded transition-colors flex items-center gap-1"
@@ -283,7 +283,7 @@ export const MenuManagementPage: React.FC = () => {
             </span>
             <button
               onClick={handleAddCategoryClick}
-              className="h-8 px-3 bg-brandBg/60 hover:bg-primary/5 text-primary text-[9px] font-extrabold uppercase rounded-lg border border-primary/10 transition-colors"
+              className="h-8 px-3 bg-[#FFF8F2]/60 hover:bg-primary/5 text-primary text-[9px] font-extrabold uppercase rounded-lg border border-primary/10 transition-colors"
             >
               + Create Category
             </button>
@@ -313,7 +313,7 @@ export const MenuManagementPage: React.FC = () => {
       {isCategoryModalOpen && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn select-none text-xs font-semibold text-textColor-muted">
           <div className="bg-white rounded-2xl border border-primary/10 shadow-premium w-full max-w-sm overflow-hidden animate-scaleIn">
-            <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10">
+            <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-[#FFF8F2]/10">
               <span className="text-xs font-black text-textColor uppercase">
                 {selectedCategoryToEdit ? 'Modify Category' : 'Create Category'}
               </span>

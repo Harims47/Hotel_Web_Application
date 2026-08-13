@@ -1,9 +1,6 @@
 import React from 'react';
 import { useReportsStore } from '../store/reportsStore';
-import { ReportsOverview } from '../components/ReportsOverview';
 import { ReportViewer } from '../components/ReportViewer';
-import { ScheduledReports } from '../components/ScheduledReports';
-import { ExportCenter } from '../components/ExportCenter';
 import { MapPin, Calendar, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -18,10 +15,7 @@ export const ReportsManagementPage: React.FC = () => {
   } = useReportsStore();
 
   const tabs = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'viewer', label: 'Report Viewer' },
-    { id: 'scheduled', label: 'Scheduled Reports' },
-    { id: 'export', label: 'Export Center' }
+    { id: 'viewer', label: 'Report Viewer' }
   ];
 
   const handleSync = () => {
@@ -114,10 +108,7 @@ export const ReportsManagementPage: React.FC = () => {
 
       {/* Tab contents */}
       <div className="flex-1">
-        {activeTab === 'overview' && <ReportsOverview />}
         {activeTab === 'viewer' && <ReportViewer />}
-        {activeTab === 'scheduled' && <ScheduledReports />}
-        {activeTab === 'export' && <ExportCenter />}
       </div>
 
     </div>

@@ -56,7 +56,7 @@ export const KitchenHeader: React.FC<KitchenHeaderProps> = ({ onToggleTheme, isD
         <div className="flex items-center gap-3">
           {/* Duty Chef dropdown */}
           <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold ${
-            isDark ? 'border-white/15 bg-slate-950/40' : 'border-primary/10 bg-brandBg/30'
+            isDark ? 'border-white/15 bg-slate-950/40' : 'border-primary/10 bg-[#FFF8F2]/30'
           }`}>
             <ChefHat className="w-4 h-4 text-primary shrink-0" />
             <select
@@ -74,7 +74,7 @@ export const KitchenHeader: React.FC<KitchenHeaderProps> = ({ onToggleTheme, isD
           <button
             onClick={onToggleTheme}
             className={`p-2 rounded-xl border transition-all ${
-              isDark ? 'border-white/15 hover:bg-white/5 text-amber-400' : 'border-primary/10 hover:bg-brandBg text-primary'
+              isDark ? 'border-white/15 hover:bg-white/5 text-amber-400' : 'border-primary/10 hover:bg-[#FFF8F2] text-primary'
             }`}
             title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
           >

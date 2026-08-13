@@ -35,7 +35,7 @@ export const BusinessDateBar: React.FC = () => {
       </div>
 
       {/* Shift Toggle Selector */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-brandBg border border-primary/5">
+      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#FFF8F2] border border-primary/5">
         <button
           onClick={() => handleShiftToggle('Lunch')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 outline-none ${

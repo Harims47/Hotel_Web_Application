@@ -84,97 +84,94 @@ export const POSCenterPanel: React.FC = () => {
       (dietFilter === 'veg' && item.veg) || 
       (dietFilter === 'non-veg' && !item.veg);
 
-    return matchesSearch && matchesCategory && matchesDiet;
+    return matchesSearch && matchesCategory && matchesDiet && item.available;
   });
 
   return (
-    <div className="flex flex-col gap-4 select-none h-[calc(100vh-10rem)]">
-      {/* 1. Search & Diet Filters bar */}
-      <div className="bg-white p-3.5 rounded-2xl border border-primary/10 shadow-premium flex flex-col sm:flex-row gap-3 items-center justify-between">
-        <div className="relative w-full sm:w-72">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-textColor-light/60">
-            <Search className="w-4 h-4" />
-          </span>
-          <input
-            ref={searchInputRef}
-            type="text"
-            placeholder="Search food items... (F1)"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs font-semibold rounded-xl border border-primary/10 focus:outline-none focus:border-primary/30 h-10 shadow-sm"
-          />
-        </div>
-
-        {/* Diet filter toggles (All, Veg, Non-Veg) */}
-        <div className="flex gap-1 p-1 bg-brandBg/60 border border-primary/5 rounded-xl self-stretch sm:self-auto">
-          {([
-            { id: 'all', label: 'All' },
-            { id: 'veg', label: 'Veg' },
-            { id: 'non-veg', label: 'Non-Veg' },
-          ] as const).map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => setDietFilter(d.id)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase transition-all outline-none ${
-                dietFilter === d.id
-                  ? 'bg-white text-primary shadow-sm border border-primary/5'
-                  : 'text-textColor-light hover:text-primary'
-              }`}
-            >
-              {d.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 2. Frequently Ordered Favorites list (Horizontally Scrollable) */}
-      {popularItems.length > 0 && (
-        <div className="bg-white p-3 rounded-2xl border border-primary/10 shadow-premium flex flex-col gap-2">
-          <span className="text-[9px] font-extrabold uppercase tracking-wider text-textColor-muted px-1.5">
-            Frequently Ordered
-          </span>
-          <div className="flex flex-nowrap overflow-x-auto gap-2 px-1 scrollbar-none pb-0.5">
-            {popularItems.map((fav) => (
-              <button
-                key={fav.id}
-                type="button"
-                onClick={(e) => handlePopularClick(e, fav.id)}
-                className="flex items-center gap-1.5 px-3 py-2 border border-primary/10 hover:border-primary/20 bg-brandBg/30 hover:bg-primary/5 text-[10px] font-bold text-textColor rounded-xl transition-all duration-150 outline-none shrink-0"
-              >
-                <Star className="w-3.5 h-3.5 fill-primary text-primary" />
-                <span>{fav.name}</span>
-              </button>
-            ))}
+    <div className="flex flex-col gap-3.5 select-none flex-1 min-h-0 h-full overflow-hidden">
+      {/* 1. Menu heading & Search bar row */}
+      <div className="space-y-3 pt-1 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center justify-between sm:justify-start gap-2">
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              Menu <span className="text-slate-400 font-mono font-normal">({filteredItems.length} items)</span>
+            </h3>
+          </div>
+          <div className="relative w-full sm:w-52">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search dishes..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-white dark:bg-dark-surface border border-slate-200 dark:border-dark-border rounded-xl pl-8 pr-3 py-2 sm:py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 shadow-sm"
+            />
           </div>
         </div>
-      )}
 
-      {/* 3. Category selector Tabs with Icons (Touch-friendly & Sticky wrapper) */}
-      <div className="flex gap-2.5 overflow-x-auto pb-1.5 scrollbar-none select-none shrink-0">
-        {['All', 'Breakfast', 'Meals', 'Dinner', 'Beverages', 'Desserts'].map((cat) => {
-          const catData = CATEGORY_ICONS[cat] || { emoji: '📂', label: cat };
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveCategory(cat as any)}
-              className={`px-5 py-2 rounded-full text-xs font-extrabold transition-all whitespace-nowrap outline-none flex items-center justify-center gap-1.5 border shadow-sm ${
-                activeCategory === cat
-                  ? 'bg-primary text-white border-primary shadow-premium'
-                  : 'bg-white text-textColor-muted border-primary/10 hover:border-primary/25 hover:text-primary'
-              }`}
-            >
-              <span className="text-xs leading-none shrink-0">{catData.emoji}</span>
-              <span className="leading-none">{catData.label}</span>
-            </button>
-          );
-        })}
+        {/* 2. Category list slider with scroll buttons */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const slider = document.getElementById('category-slider');
+              if (slider) slider.scrollLeft -= 150;
+            }}
+            className="p-1 rounded-lg bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-hover shrink-0 shadow-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left w-4 h-4">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          
+          <div
+            id="category-slider"
+            className="flex items-center gap-4 border-b border-slate-200 dark:border-dark-border pb-2 overflow-x-auto scroll-smooth custom-scrollbar flex-1"
+          >
+            {[
+              { id: 'All', name: 'All Menu' },
+              ...categories.map((c) => ({ id: c.name, name: c.name })),
+            ].map((opt) => {
+              const isActive = activeCategory === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setActiveCategory(opt.id)}
+                  className={`text-xs font-bold whitespace-nowrap pb-2 transition-all relative shrink-0 ${
+                    isActive
+                      ? 'text-red-600 dark:text-red-400 font-extrabold'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {opt.name}
+                  {isActive && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-red-600 rounded-full"></span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const slider = document.getElementById('category-slider');
+              if (slider) slider.scrollLeft += 150;
+            }}
+            className="p-1 rounded-lg bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-hover shrink-0 shadow-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right w-4 h-4">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* 4. Menu Food Grid (Independently Scrollable) */}
       <div className="flex-1 overflow-y-auto pr-1 scrollbar-thin">
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
           {filteredItems.map((item) => {
             const itemQty = cartItems
               .filter((c) => c.id === item.id)
@@ -183,107 +180,68 @@ export const POSCenterPanel: React.FC = () => {
             return (
               <div
                 key={item.id}
-                onClick={(e) => handleCardClick(e, item)}
-                className={`bg-white p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col gap-2.5 group select-none relative overflow-hidden ${
-                  !item.available 
-                    ? 'opacity-50 pointer-events-none border-primary/5 bg-gray-50/50' 
-                    : 'hover:border-primary/20 hover:shadow-premium'
-                }`}
+                className="p-3.5 rounded-3xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-dark-border/80 hover:shadow-lg transition-all text-center space-y-2.5 flex flex-col justify-between shadow-sm group"
               >
-                {/* Image with overlay tags */}
-                <div className="relative w-full h-28 rounded-xl overflow-hidden bg-brandBg/25 shrink-0">
+                <div className="space-y-2" onClick={(e) => handleCardClick(e, item)}>
                   <img
-                    src={item.image}
                     alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto object-cover shadow-md group-hover:scale-105 transition-transform"
+                    src={item.image}
                   />
-                  
-                  {/* Bestseller Badge */}
-                  {item.bestSeller && (
-                    <span className="absolute top-2 right-2 bg-amber-500 text-white text-[8px] font-extrabold px-1.5 py-0.5 rounded shadow-sm z-10 flex items-center gap-0.5 uppercase tracking-wider animate-pulse-subtle">
-                      ★ Bestseller
-                    </span>
-                  )}
-
-                  {/* Veg/Non-Veg marker badge */}
-                  <span className={`absolute top-2 left-2 h-5 w-5 border-2 rounded flex items-center justify-center bg-white z-10 ${
-                    item.veg ? 'border-success' : 'border-danger'
-                  }`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${
-                      item.veg ? 'bg-success' : 'bg-danger'
-                    }`} />
-                  </span>
-
-                  {/* Stock Availability indicator */}
-                  <div className="absolute bottom-2 left-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-[8px] font-bold text-white px-2 py-0.5 rounded-lg select-none">
-                    <span className={`h-1 w-1 rounded-full ${item.available ? 'bg-success animate-ping' : 'bg-danger'}`} />
-                    <span>{item.available ? 'Available' : 'Out of Stock'}</span>
-                  </div>
-
-                  {/* Prep timings overlay tag */}
-                  <div className="absolute bottom-2 right-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-[9px] font-bold text-white px-2 py-0.5 rounded-lg select-none">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{item.prepTime}m</span>
-                  </div>
+                  <h4 className="font-extrabold text-xs text-slate-900 dark:text-white leading-tight line-clamp-2 h-8 flex items-center justify-center">
+                    {item.name}
+                  </h4>
+                  <p className="text-xs font-mono font-bold text-slate-900 dark:text-white">
+                    ₹{item.price}
+                  </p>
                 </div>
 
-                {/* Text Description */}
-                <div className="flex justify-between items-end">
-                  <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-textColor leading-tight group-hover:text-primary transition-colors block truncate">
-                      {item.name}
-                    </h4>
-                    {item.tamilName && (
-                      <p className="text-[9px] text-textColor-muted truncate font-semibold mt-0.5">
-                        {item.tamilName}
-                      </p>
-                    )}
-                    <span className="text-[10px] font-extrabold text-primary mt-1.5 block leading-none">
-                      ₹{item.price}
-                    </span>
-                  </div>
-
-                  {itemQty > 0 ? (
-                    <div 
-                      className="flex items-center gap-3 bg-primary text-white rounded-lg p-1 h-8 shadow-sm border border-primary"
-                      onClick={(e) => e.stopPropagation()} // Prevent double clicks
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const match = cartItems.find((c) => c.id === item.id);
-                          if (match) {
-                            const key = getModifiersKey(match.selectedModifiers, match.notes);
-                            updateQty(item.id, key, match.quantity - 1);
-                          }
-                        }}
-                        className="px-2.5 py-1 hover:bg-primary-dark rounded text-[11px] font-black outline-none select-none"
-                      >
-                        -
-                      </button>
-                      <span className="text-[11px] font-extrabold w-4 text-center select-none">{itemQty}</span>
-                      <button
-                        type="button"
-                        onClick={() => addItem(item)}
-                        className="px-2.5 py-1 hover:bg-primary-dark rounded text-[11px] font-black outline-none select-none"
-                      >
-                        +
-                      </button>
-                    </div>
-                  ) : (
-                    <span className="h-6.5 px-2 bg-primary/5 text-primary text-[10px] font-extrabold rounded-lg flex items-center justify-center border border-primary/10 select-none group-hover:bg-primary group-hover:text-white transition-colors duration-150 leading-none">
-                      Add +
-                    </span>
-                  )}
+                <div className="flex items-center justify-center gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    disabled={itemQty === 0}
+                    onClick={() => {
+                      const match = cartItems.find((c) => c.id === item.id);
+                      if (match) {
+                        const key = getModifiersKey(match.selectedModifiers, match.notes);
+                        updateQty(item.id, key, match.quantity - 1);
+                      }
+                    }}
+                    className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center transition-all ${
+                      itemQty > 0
+                        ? 'bg-slate-100 dark:bg-dark-surface text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+                        : 'bg-slate-100 dark:bg-dark-surface/50 text-slate-300 dark:text-slate-600 cursor-not-allowed'
+                    }`}
+                  >
+                    -
+                  </button>
+                  <span className="font-mono text-xs font-black text-slate-900 dark:text-white w-4 text-center">
+                    {itemQty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const match = cartItems.find((c) => c.id === item.id);
+                      if (match) {
+                        const key = getModifiersKey(match.selectedModifiers, match.notes);
+                        updateQty(item.id, key, match.quantity + 1);
+                      } else {
+                        addItem(item);
+                      }
+                    }}
+                    className="w-7 h-7 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs flex items-center justify-center transition-all shadow-sm shadow-red-600/25 active:scale-95"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
             );
           })}
 
           {filteredItems.length === 0 && (
-            <div className="col-span-full bg-white border border-primary/10 rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-3 select-none">
-              <Coffee className="w-10 h-10 text-textColor-light/50" />
-              <p className="text-xs text-textColor-muted font-bold">
+            <div className="col-span-full bg-white border border-slate-200 dark:border-dark-border rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-3 select-none">
+              <Coffee className="w-10 h-10 text-slate-400" />
+              <p className="text-xs text-slate-500 font-bold">
                 No items match your active filters or search string.
               </p>
             </div>

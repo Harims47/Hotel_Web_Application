@@ -71,7 +71,7 @@ export const RecentActivityPanel: React.FC = () => {
           const colorClass = getStatusColor(act.status);
 
           return (
-            <div key={act.id} className="flex gap-3 items-start hover:bg-brandBg/10 p-1.5 rounded-xl transition-colors duration-150 select-none">
+            <div key={act.id} className="flex gap-3 items-start hover:bg-[#FFF8F2]/10 p-1.5 rounded-xl transition-colors duration-150 select-none">
               <div className={`p-2 rounded-xl shrink-0 ${colorClass}`}>
                 <Icon className="w-4 h-4" />
               </div>

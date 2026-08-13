@@ -16,11 +16,11 @@ export const ProfitLoss: React.FC = () => {
 
   // Waterfall bars settings
   const waterfallSteps = [
-    { label: 'Gross Revenue Sales', value: revenue, change: '100%', color: '#FC8019', symbol: '+' },
+    { label: 'Gross Revenue Sales', value: revenue, change: '100%', color: '#DC2626', symbol: '+' },
     { label: 'Cost of Goods Sold (COGS)', value: -foodCost, change: '-28%', color: '#EF4444', symbol: '-' },
     { label: 'Gross Margin Yield', value: grossProfit, change: '72%', color: '#22C55E', symbol: '=' },
-    { label: 'Overhead Operating Costs', value: -operatingCost, change: '-18%', color: '#FF9F43', symbol: '-' },
-    { label: 'Workforce Payroll Costs', value: -payroll, change: '-16%', color: '#FF9F43', symbol: '-' },
+    { label: 'Overhead Operating Costs', value: -operatingCost, change: '-18%', color: '#F59E0B', symbol: '-' },
+    { label: 'Workforce Payroll Costs', value: -payroll, change: '-16%', color: '#F59E0B', symbol: '-' },
     { label: 'Net Operating Income', value: netProfit, change: `${marginPct}%`, color: '#22C55E', symbol: '=' }
   ];
 

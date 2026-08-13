@@ -1,0 +1,1173 @@
+[
+  {
+    "file": "admin\\components\\AdminOverview.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "admin\\components\\AdminReports.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\AuditLogs.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\BackupRestore.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\BusinessConfiguration.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\MenuConfiguration.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\PrinterConfiguration.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\RestaurantProfile.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\RolesPermissions.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\SecurityCenter.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "admin\\components\\SystemHealth.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\TaxBilling.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "admin\\components\\UserManagement.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "admin\\pages\\AdminManagementPage.tsx",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "admin\\store\\adminStore.ts",
+    "stores": [
+      "AdminStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\AnalyticsOverview.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "analytics\\components\\BranchComparison.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "analytics\\components\\CustomerAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\FinanceAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "analytics\\components\\InventoryAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\KitchenAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\MenuAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\ReportsCenter.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\SalesAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\components\\TableAnalytics.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "analytics\\pages\\AnalyticsPage.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": [
+      "mockData",
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "analytics\\store\\analyticsStore.ts",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": [
+      "mockData"
+    ]
+  },
+  {
+    "file": "authentication\\pages\\ForgotPasswordPage.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "authentication\\pages\\LoginPage.tsx",
+    "stores": [
+      "AuthStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "authentication\\pages\\ResetPasswordPage.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "authentication\\store\\authStore.ts",
+    "stores": [
+      "AuthStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\CRMAnalytics.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "crm\\components\\CRMOverview.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "crm\\components\\CRMReports.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\CustomerFeedback.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\CustomerProfileDetails.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\CustomersDirectory.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\LoyaltyProgram.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\MarketingCampaigns.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\components\\OrdersHistory.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "crm\\components\\ReservationsHistory.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "crm\\components\\RewardsCoupons.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "crm\\pages\\CRMManagementPage.tsx",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "crm\\store\\crmStore.ts",
+    "stores": [
+      "CRMStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\AlertsWidget.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "dashboard\\components\\BusinessDateBar.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\CategorySalesChart.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\DashboardStatsGrid.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "dashboard\\components\\HourlySalesChart.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\LiveKitchenMonitor.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\QuickActionsBar.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "dashboard\\components\\RecentActivityPanel.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\TopSellingItemsWidget.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\WeatherWidget.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\components\\WeeklyRevenueChart.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "dashboard\\pages\\DashboardHomePage.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\CashManagement.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\ExpensesLedger.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\FinanceOverview.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "finance\\components\\FinanceReports.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\PayrollLedger.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "finance\\components\\ProfitLoss.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "finance\\components\\SalesReconciliation.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\SupplierPayments.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\components\\TaxesGST.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "finance\\pages\\FinanceManagementPage.tsx",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "finance\\store\\financeStore.ts",
+    "stores": [
+      "FinanceStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\InventoryItemDrawer.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\InventoryReports.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\PurchaseGRNEntry.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\StockAdjustments.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\StockAuditView.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\StockTransfers.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\components\\SupplierDirectory.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": [
+      "mockData"
+    ]
+  },
+  {
+    "file": "inventory\\components\\WasteManagement.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\pages\\InventoryManagementPage.tsx",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\store\\inventoryStore.ts",
+    "stores": [
+      "InventoryStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "inventory\\types\\inventory.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\components\\ChefPerformancePanel.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\components\\KitchenActivityTimeline.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\components\\KitchenDashboardSummary.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\components\\KitchenHeader.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "kitchen\\components\\KitchenOrderCard.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\components\\KitchenThroughputChart.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "kitchen\\components\\KOTPrintPreview.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\pages\\KitchenKDSPage.tsx",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "kitchen\\store\\kitchenStore.ts",
+    "stores": [
+      "KitchenStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "kitchen\\types\\kitchen.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "menu\\components\\CategoriesList.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "menu\\components\\FoodItemsList.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "menu\\components\\ItemEditorDrawer.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "menu\\components\\MenuDashboard.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "menu\\components\\MenuPreviewDialog.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": [
+      "mockData"
+    ]
+  },
+  {
+    "file": "menu\\pages\\MenuManagementPage.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "menu\\store\\menuStore.ts",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": [
+      "mockData",
+      "fakeData"
+    ]
+  },
+  {
+    "file": "menu\\types\\menu.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\CustomerSelector.tsx",
+    "stores": [
+      "CartStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "pos\\components\\InvoicePreviewDialog.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\KOTPreviewDialog.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\ModifierDialog.tsx",
+    "stores": [
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\PaymentDialog.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "pos\\components\\POSCenterPanel.tsx",
+    "stores": [
+      "CartStore",
+      "MenuStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\POSLeftPanel.tsx",
+    "stores": [
+      "RestaurantStore",
+      "CartStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "pos\\components\\POSRightPanel.tsx",
+    "stores": [
+      "CartStore",
+      "RestaurantStore",
+      "InventoryStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "pos\\components\\SplitBillDialog.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "pos\\pages\\POSPage.tsx",
+    "stores": [
+      "CartStore",
+      "RestaurantStore",
+      "KitchenStore"
+    ],
+    "issues": [
+      "mockData"
+    ]
+  },
+  {
+    "file": "pos\\services\\menu.data.ts",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "pos\\store\\cartStore.ts",
+    "stores": [
+      "RestaurantStore",
+      "MenuStore",
+      "InventoryStore",
+      "CRMStore",
+      "FinanceStore",
+      "KitchenStore",
+      "CartStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "pos\\types\\pos.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\ApprovalsWorkflow.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\GoodsReceipt.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\ProcurementAnalytics.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "purchasing\\components\\ProcurementReports.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\PurchaseOrders.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\PurchaseRequests.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\PurchasingOverview.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "purchasing\\components\\SuppliersDirectory.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\components\\VendorPerformance.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "purchasing\\pages\\PurchasingManagementPage.tsx",
+    "stores": [
+      "PurchasingStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "purchasing\\store\\purchasingStore.ts",
+    "stores": [
+      "InventoryStore",
+      "PurchasingStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reports\\components\\ExportCenter.tsx",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reports\\components\\ReportsOverview.tsx",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "reports\\components\\ReportViewer.tsx",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reports\\components\\ScheduledReports.tsx",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reports\\pages\\ReportsManagementPage.tsx",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "reports\\store\\reportsStore.ts",
+    "stores": [
+      "ReportsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reservation\\components\\ReservationCalendar.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "reservation\\components\\ReservationDrawer.tsx",
+    "stores": [
+      "RestaurantStore",
+      "ReservationStore"
+    ],
+    "issues": [
+      "mockData",
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "reservation\\components\\ReservationTimeline.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reservation\\components\\WaitlistQueue.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reservation\\pages\\ReservationManagementPage.tsx",
+    "stores": [
+      "ReservationStore",
+      "RestaurantStore"
+    ],
+    "issues": [
+      "mockData"
+    ]
+  },
+  {
+    "file": "reservation\\store\\reservationStore.ts",
+    "stores": [
+      "TableStore",
+      "ReservationStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "reservation\\types\\reservation.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\BranchesTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\BusinessHoursTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "restaurant\\components\\FloorTablesTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\HolidaysTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\KitchensTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\RestaurantProfileTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\components\\TaxesChargesTab.tsx",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\pages\\RestaurantSetupPage.tsx",
+    "stores": [],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "restaurant\\store\\restaurantStore.ts",
+    "stores": [
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "restaurant\\types\\setup.ts",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\EmployeeDirectory.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\EmployeeProfileDrawer.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\LeaveManagement.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\ShiftScheduler.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\StaffAttendance.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\StaffDepartments.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "staff\\components\\StaffDocuments.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\StaffOverview.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "staff\\components\\StaffPayroll.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\StaffPerformance.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "staff\\components\\StaffReports.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "staff\\pages\\StaffManagementPage.tsx",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": [
+      "hardcodedArray"
+    ]
+  },
+  {
+    "file": "staff\\store\\staffStore.ts",
+    "stores": [
+      "StaffStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\components\\FloorPlanLayout.tsx",
+    "stores": [],
+    "issues": []
+  },
+  {
+    "file": "table\\components\\FloorSelector.tsx",
+    "stores": [
+      "RestaurantStore",
+      "TableStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\components\\TableAnalyticsView.tsx",
+    "stores": [
+      "AnalyticsStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\components\\TableDetailsDrawer.tsx",
+    "stores": [
+      "TableStore",
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\components\\TableElement.tsx",
+    "stores": [
+      "TableStore",
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\pages\\TableManagementPage.tsx",
+    "stores": [
+      "TableStore",
+      "RestaurantStore"
+    ],
+    "issues": []
+  },
+  {
+    "file": "table\\store\\tableStore.ts",
+    "stores": [
+      "RestaurantStore",
+      "TableStore"
+    ],
+    "issues": []
+  }
+]

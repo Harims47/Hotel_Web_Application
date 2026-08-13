@@ -4,9 +4,7 @@ import { KitchenTicketStatus } from '../types/kitchen';
 import { KitchenHeader } from '../components/KitchenHeader';
 import { KitchenDashboardSummary } from '../components/KitchenDashboardSummary';
 import { KitchenOrderCard } from '../components/KitchenOrderCard';
-import { ChefPerformancePanel } from '../components/ChefPerformancePanel';
-import { KitchenActivityTimeline } from '../components/KitchenActivityTimeline';
-import { KitchenThroughputChart } from '../components/KitchenThroughputChart';
+
 import { Bell, Flame, HelpCircle, Check, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -184,7 +182,7 @@ export const KitchenKDSPage: React.FC = () => {
 
   return (
     <div className={`min-h-screen p-4 flex flex-col gap-5 select-none transition-colors duration-300 ${
-      isDarkTheme ? 'bg-slate-950 text-white' : 'bg-brandBg text-slate-800'
+      isDarkTheme ? 'bg-slate-950 text-white' : 'bg-[#FFF8F2] text-slate-800'
     }`}>
       
       {/* 1. New Order Visual Flash Banner */}
@@ -217,13 +215,12 @@ export const KitchenKDSPage: React.FC = () => {
       {isDesktop && (
         <div className="grid grid-cols-12 gap-5 flex-1 items-stretch">
           
-          {/* Main Board Kanban Grid (9 columns) */}
-          <div className="col-span-9 grid grid-cols-4 gap-5 items-stretch h-[calc(100vh-21rem)] overflow-hidden">
+          {/* Main Board Kanban Grid (3 columns) */}
+          <div className="col-span-12 grid grid-cols-3 gap-5 items-stretch h-[calc(100vh-21rem)] overflow-hidden">
             {([
               { id: 'pending', label: 'Pending KOT', color: 'bg-slate-500/10 text-slate-400' },
               { id: 'preparing', label: 'Cooking Now', color: 'bg-secondary/15 text-secondary' },
-              { id: 'ready', label: 'Marked Ready', color: 'bg-success/10 text-success' },
-              { id: 'completed', label: 'Served & Closed', color: 'bg-white/5 text-textColor-muted' },
+              { id: 'ready', label: 'Marked Ready', color: 'bg-success/10 text-success' }
             ] as const).map((col) => {
               const colTickets = getColumnTickets(col.id);
               return (
@@ -244,17 +241,15 @@ export const KitchenKDSPage: React.FC = () => {
                       </span>
                     </div>
                     {/* Live Queue progress visualization */}
-                    {col.id !== 'completed' && (
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="font-mono text-primary text-[11px] tracking-tight leading-none">
-                          {'■'.repeat(Math.min(colTickets.length, 8))}
-                          {'□'.repeat(Math.max(0, 8 - colTickets.length))}
-                        </span>
-                        <span className="text-[8.5px] font-black text-textColor-muted opacity-75">
-                          {colTickets.length}/8 Queue
-                        </span>
-                      </div>
-                    )}
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="font-mono text-primary text-[11px] tracking-tight leading-none">
+                        {'■'.repeat(Math.min(colTickets.length, 8))}
+                        {'□'.repeat(Math.max(0, 8 - colTickets.length))}
+                      </span>
+                      <span className="text-[8.5px] font-black text-textColor-muted opacity-75">
+                        {colTickets.length}/8 Queue
+                      </span>
+                    </div>
                   </div>
 
                   {/* Cards scroll area */}
@@ -279,12 +274,7 @@ export const KitchenKDSPage: React.FC = () => {
             })}
           </div>
 
-          {/* Right Sidebar Widgets: Chef leaderboards, throughput, and timeline (3 columns) */}
-          <div className="col-span-3 flex flex-col gap-4 overflow-y-auto pr-1 h-[calc(100vh-21rem)] scrollbar-thin select-none">
-            <ChefPerformancePanel isDark={isDarkTheme} />
-            <KitchenThroughputChart isDark={isDarkTheme} />
-            <KitchenActivityTimeline isDark={isDarkTheme} />
-          </div>
+
 
         </div>
       )}
@@ -379,12 +369,11 @@ export const KitchenKDSPage: React.FC = () => {
         <div className="flex flex-col gap-3 w-full">
           
           {/* Status Tabs chips */}
-          <div className="flex gap-1 p-1 bg-brandBg/60 border border-primary/5 rounded-xl justify-between shrink-0">
+          <div className="flex gap-1 p-1 bg-[#FFF8F2]/60 border border-primary/5 rounded-xl justify-between shrink-0">
             {([
               { id: 'pending', label: 'Pending' },
               { id: 'preparing', label: 'Cooking' },
-              { id: 'ready', label: 'Ready' },
-              { id: 'completed', label: 'Served' },
+              { id: 'ready', label: 'Ready' }
             ] as const).map((tab) => (
               <button
                 key={tab.id}

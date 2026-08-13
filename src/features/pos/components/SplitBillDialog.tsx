@@ -72,7 +72,7 @@ export const SplitBillDialog: React.FC<SplitBillDialogProps> = ({
 
         <div className="p-5 flex flex-col gap-4">
           {/* Split Mode Selector */}
-          <div className="flex gap-1.5 p-1 rounded-xl bg-brandBg/60 border border-primary/5">
+          <div className="flex gap-1.5 p-1 rounded-xl bg-[#FFF8F2]/60 border border-primary/5">
             <button
               type="button"
               onClick={() => setSplitMode('equal')}
@@ -121,7 +121,7 @@ export const SplitBillDialog: React.FC<SplitBillDialogProps> = ({
                 ))}
               </div>
 
-              <div className="p-3.5 bg-brandBg/25 rounded-xl border border-primary/5 text-center mt-2.5">
+              <div className="p-3.5 bg-[#FFF8F2]/25 rounded-xl border border-primary/5 text-center mt-2.5">
                 <p className="text-[10px] font-extrabold text-textColor-muted uppercase tracking-wider">
                   Each Guest Pays
                 </p>
@@ -155,7 +155,7 @@ export const SplitBillDialog: React.FC<SplitBillDialogProps> = ({
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-2.5 border border-primary/5 rounded-xl bg-brandBg/10"
+                      className="flex items-center justify-between p-2.5 border border-primary/5 rounded-xl bg-[#FFF8F2]/10"
                     >
                       <div>
                         <p className="text-xs font-bold text-textColor leading-tight">{item.name}</p>

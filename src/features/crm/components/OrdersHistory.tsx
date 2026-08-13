@@ -6,8 +6,8 @@ export const OrdersHistory: React.FC = () => {
   const { customers } = useCRMStore();
 
   const favDishes = [
-    { name: 'Sri Annapoorna Masala Dosa', count: 28, color: '#FC8019', pct: 45 },
-    { name: 'Traditional Filter Coffee', count: 24, color: '#FF9F43', pct: 38 },
+    { name: 'Sri Annapoorna Masala Dosa', count: 28, color: '#DC2626', pct: 45 },
+    { name: 'Traditional Filter Coffee', count: 24, color: '#F59E0B', pct: 38 },
     { name: 'South India Veg Meals', count: 18, color: '#22C55E', pct: 28 },
     { name: 'Ghee Pongal Special', count: 12, color: '#EF4444', pct: 19 }
   ];

@@ -151,7 +151,7 @@ export const KitchenOrderCard: React.FC<KitchenOrderCardProps> = ({ ticket, isDa
                         className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg border ${
                           isDark 
                             ? 'bg-slate-950/40 border-white/10 text-white/80' 
-                            : 'bg-brandBg/40 border-primary/10 text-slate-700'
+                            : 'bg-[#FFF8F2]/40 border-primary/10 text-slate-700'
                         }`}
                       >
                         • {mod}
@@ -172,14 +172,14 @@ export const KitchenOrderCard: React.FC<KitchenOrderCardProps> = ({ ticket, isDa
         </div>
 
         {/* Card Footer Actions row */}
-        <div className={`p-4 border-t flex items-center justify-between gap-3 shrink-0 bg-brandBg/5 select-none ${
-          isDark ? 'border-white/10 bg-slate-950/30' : 'border-primary/10 bg-brandBg/30'
+        <div className={`p-4 border-t flex items-center justify-between gap-3 shrink-0 bg-[#FFF8F2]/5 select-none ${
+          isDark ? 'border-white/10 bg-slate-950/30' : 'border-primary/10 bg-[#FFF8F2]/30'
         }`}>
           {/* Print button */}
           <button
             onClick={() => setIsPrintOpen(true)}
             className={`p-2.5 rounded-xl border transition-all ${
-              isDark ? 'border-white/10 bg-slate-950/40 hover:bg-white/5 text-white' : 'border-primary/10 bg-white hover:bg-brandBg text-slate-700'
+              isDark ? 'border-white/10 bg-slate-950/40 hover:bg-white/5 text-white' : 'border-primary/10 bg-white hover:bg-[#FFF8F2] text-slate-700'
             }`}
             title="Print KOT Thermal Ticket"
           >

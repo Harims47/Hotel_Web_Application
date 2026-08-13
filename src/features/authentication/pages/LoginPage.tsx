@@ -64,14 +64,14 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-brandBg font-sans overflow-hidden">
+    <div className="min-h-screen flex bg-[#FFF8F2] font-sans overflow-hidden">
       
       {/* Left side: Restaurant visual and branding */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-[#1A120C] items-center justify-center p-12 overflow-hidden border-r border-primary/10">
         
         {/* Glow Effects */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/15 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
         
         {/* Subtle grid pattern overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-black/40 to-black/85" />
@@ -92,9 +92,9 @@ export const LoginPage: React.FC = () => {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="w-48 h-48 rounded-3xl glass-panel-dark flex items-center justify-center mb-8 relative border-glow"
           >
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-primary-light/5 rounded-3xl" />
             <div className="flex flex-col items-center justify-center gap-3">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white shadow-premium">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-primary-light flex items-center justify-center text-white shadow-premium">
                 <ChefHat className="w-9 h-9" />
               </div>
               <span className="text-white/80 font-bold text-xs uppercase tracking-widest leading-none mt-1">
@@ -125,7 +125,7 @@ export const LoginPage: React.FC = () => {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="flex items-center gap-2 mt-8 px-4 py-2.5 rounded-2xl border border-white/5 bg-white/5 text-xs font-bold text-secondary-light/95"
+            className="flex items-center gap-2 mt-8 px-4 py-2.5 rounded-2xl border border-white/5 bg-white/5 text-xs font-bold text-primary-light/95"
           >
             <Sparkles className="w-4 h-4 text-primary animate-pulse" />
             <span>Theme-ready layout built for modern kitchens.</span>

@@ -77,7 +77,7 @@ export const RestaurantProfileTab: React.FC = () => {
             Brand Logo
           </span>
 
-          <div className="relative w-28 h-28 rounded-2xl border-2 border-dashed border-primary/20 flex items-center justify-center overflow-hidden bg-brandBg/20 group">
+          <div className="relative w-28 h-28 rounded-2xl border-2 border-dashed border-primary/20 flex items-center justify-center overflow-hidden bg-[#FFF8F2]/20 group">
             {logoPreview ? (
               <img
                 src={logoPreview}

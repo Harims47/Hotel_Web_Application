@@ -225,7 +225,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
   return (
     <div className="flex flex-col h-full bg-white relative select-none">
       {/* Header */}
-      <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-brandBg/10 shrink-0">
+      <div className="flex justify-between items-center p-4 border-b border-primary/5 bg-[#FFF8F2]/10 shrink-0">
         <div>
           <h4 className="text-xs font-black text-textColor uppercase tracking-wider">
             {isEditMode ? 'Modify Food Details' : 'Configure New Dish'}
@@ -240,7 +240,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
       </div>
 
       {/* Tabs Header chips */}
-      <div className="flex border-b border-primary/5 bg-brandBg/30 p-1 shrink-0 scrollbar-none overflow-x-auto gap-0.5">
+      <div className="flex border-b border-primary/5 bg-[#FFF8F2]/30 p-1 shrink-0 scrollbar-none overflow-x-auto gap-0.5">
         {([
           { id: 'general', label: 'General' },
           { id: 'pricing', label: 'Pricing' },
@@ -469,7 +469,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
             {variants.length > 0 ? (
               <div className="flex flex-col gap-2">
                 {variants.map((v) => (
-                  <div key={v.id} className="p-3 border border-primary/5 rounded-xl bg-brandBg/10 flex items-center justify-between gap-2.5">
+                  <div key={v.id} className="p-3 border border-primary/5 rounded-xl bg-[#FFF8F2]/10 flex items-center justify-between gap-2.5">
                     <input
                       type="text"
                       value={v.name}
@@ -599,7 +599,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
             </span>
 
             {/* Image Preview Card */}
-            <div className="relative w-full h-44 rounded-2xl overflow-hidden border border-primary/15 bg-brandBg">
+            <div className="relative w-full h-44 rounded-2xl overflow-hidden border border-primary/15 bg-[#FFF8F2]">
               <img
                 src={image}
                 alt="Upload Preview"
@@ -631,7 +631,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
             </div>
 
             {isCropping && (
-              <div className="flex flex-col gap-3.5 p-3.5 bg-brandBg/30 border border-primary/5 rounded-2xl animate-fadeIn">
+              <div className="flex flex-col gap-3.5 p-3.5 bg-[#FFF8F2]/30 border border-primary/5 rounded-2xl animate-fadeIn">
                 <span className="text-[9px] font-extrabold uppercase text-textColor-muted">
                   Crop Aspect Ratio Presets
                 </span>
@@ -668,7 +668,7 @@ export const ItemEditorDrawer: React.FC<ItemEditorDrawerProps> = ({
       </div>
 
       {/* Settle save buttons */}
-      <div className="p-4 border-t border-primary/5 bg-brandBg/10 shrink-0 flex gap-2.5">
+      <div className="p-4 border-t border-primary/5 bg-[#FFF8F2]/10 shrink-0 flex gap-2.5">
         <Button
           variant="outline"
           onClick={onClose}

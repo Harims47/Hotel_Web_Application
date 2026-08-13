@@ -59,7 +59,7 @@ export const LiveKitchenMonitor: React.FC = () => {
           return (
             <div
               key={order.id}
-              className="p-4 border border-primary/5 hover:border-primary/15 rounded-2xl flex flex-col gap-3.5 transition-all duration-200 bg-brandBg/10 hover:bg-brandBg/20"
+              className="p-4 border border-primary/5 hover:border-primary/15 rounded-2xl flex flex-col gap-3.5 transition-all duration-200 bg-[#FFF8F2]/10 hover:bg-[#FFF8F2]/20"
             >
               {/* Header: Order Info, Prep Timer */}
               <div className="flex justify-between items-start select-none">

@@ -71,7 +71,7 @@ export const BusinessHoursTab: React.FC = () => {
                 key={h.day}
                 className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 border rounded-xl transition-all duration-150 ${
                   h.closed
-                    ? 'border-primary/5 bg-brandBg/10 opacity-70'
+                    ? 'border-primary/5 bg-[#FFF8F2]/10 opacity-70'
                     : 'border-primary/5 bg-transparent hover:border-primary/15'
                 }`}
               >
@@ -136,7 +136,7 @@ export const BusinessHoursTab: React.FC = () => {
               {shifts.map((s) => (
                 <div
                   key={s.name}
-                  className="p-3 border border-primary/5 rounded-xl bg-brandBg/20 hover:bg-brandBg/30 transition-all duration-150"
+                  className="p-3 border border-primary/5 rounded-xl bg-[#FFF8F2]/20 hover:bg-[#FFF8F2]/30 transition-all duration-150"
                 >
                   <div className="flex justify-between items-center">
                     <p className="text-[10px] font-extrabold text-textColor">{s.name}</p>
@@ -152,7 +152,7 @@ export const BusinessHoursTab: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex gap-2 p-3 bg-brandBg/30 border border-primary/5 rounded-xl items-start">
+            <div className="flex gap-2 p-3 bg-[#FFF8F2]/30 border border-primary/5 rounded-xl items-start">
               <Calendar className="w-4 h-4 text-primary shrink-0 mt-0.5" />
               <p className="text-[10px] text-textColor-muted leading-relaxed font-medium">
                 Note: Shift timers are dynamically linked to Kitchen Order tickets and billing reports calculations.

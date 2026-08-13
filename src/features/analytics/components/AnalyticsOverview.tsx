@@ -238,8 +238,8 @@ export const AnalyticsOverview: React.FC = () => {
           <svg viewBox={`0 0 ${widthH} ${heightH}`} className="w-full overflow-visible">
             <defs>
               <linearGradient id="revenueGlowOverview" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FC8019" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#FC8019" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#DC2626" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#DC2626" stopOpacity="0.0" />
               </linearGradient>
             </defs>
             {/* Grid lines */}
@@ -253,11 +253,11 @@ export const AnalyticsOverview: React.FC = () => {
             
             {/* Today fill & line */}
             <path d={areaPathH} fill="url(#revenueGlowOverview)" />
-            <path d={linePathH} fill="none" stroke="#FC8019" strokeWidth="2" />
+            <path d={linePathH} fill="none" stroke="#DC2626" strokeWidth="2" />
             
             {/* Peak hour marker line */}
-            <line x1={hourlyPoints[6].x} y1={paddingH.top} x2={hourlyPoints[6].x} y2={heightH - paddingH.bottom} stroke="#FC8019" strokeWidth="1" strokeDasharray="2 2" />
-            <text x={hourlyPoints[6].x - 38} y={paddingH.top + 8} fill="#FC8019" className="text-[7.5px] font-black uppercase">Peak: 8 PM</text>
+            <line x1={hourlyPoints[6].x} y1={paddingH.top} x2={hourlyPoints[6].x} y2={heightH - paddingH.bottom} stroke="#DC2626" strokeWidth="1" strokeDasharray="2 2" />
+            <text x={hourlyPoints[6].x - 38} y={paddingH.top + 8} fill="#DC2626" className="text-[7.5px] font-black uppercase">Peak: 8 PM</text>
             
             {hourlyPoints.map((p, idx) => (
               <circle
@@ -265,7 +265,7 @@ export const AnalyticsOverview: React.FC = () => {
                 cx={p.x}
                 cy={p.y}
                 r={hoveredHourIdx === idx ? 4.5 : 3}
-                fill="#FC8019"
+                fill="#DC2626"
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
                 onMouseEnter={(e) => {

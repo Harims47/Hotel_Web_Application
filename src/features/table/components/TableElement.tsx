@@ -14,9 +14,7 @@ interface TableElementProps {
 const STATUS_METRICS = {
   available: { color: 'border-success text-success bg-success/5 shadow-success/10', label: 'Available', badge: 'bg-success text-white' },
   occupied: { color: 'border-orange-500 text-orange-500 bg-orange-500/5 shadow-orange-500/10', label: 'Occupied', badge: 'bg-orange-500 text-white' },
-  reserved: { color: 'border-blue-500 text-blue-500 bg-blue-500/5 shadow-blue-500/10', label: 'Reserved', badge: 'bg-blue-500 text-white' },
-  cleaning: { color: 'border-slate-400 text-slate-500 bg-slate-400/5 shadow-slate-400/5', label: 'Cleaning', badge: 'bg-slate-400 text-white' },
-  inactive: { color: 'border-danger text-danger bg-danger/5 shadow-danger/5 opacity-40', label: 'Merged', badge: 'bg-danger text-white' }
+  inactive: { color: 'border-slate-300 text-slate-400 bg-slate-50', label: 'Inactive', badge: 'bg-slate-300 text-white' }
 };
 
 export const TableElement: React.FC<TableElementProps> = ({
@@ -26,8 +24,7 @@ export const TableElement: React.FC<TableElementProps> = ({
   isDragEnabled
 }) => {
   const startDineIn = useTableStore((state) => state.startDineIn);
-  const reserveTable = useTableStore((state) => state.reserveTable);
-  const markCleaning = useTableStore((state) => state.markCleaning);
+
   const markAvailable = useTableStore((state) => state.markAvailable);
 
   const [isHovered, setIsHovered] = useState(false);
@@ -146,9 +143,7 @@ export const TableElement: React.FC<TableElementProps> = ({
       switch (st) {
         case 'available': return '🟢';
         case 'occupied': return '🟠';
-        case 'reserved': return '🔵';
-        case 'cleaning': return '⚪';
-        default: return '🔴';
+        case 'inactive': return '🔒';
       }
     };
 
@@ -190,12 +185,7 @@ export const TableElement: React.FC<TableElementProps> = ({
           </span>
         )}
 
-        {/* Cleaning badge */}
-        {table.status === 'cleaning' && (
-          <span className="text-[8px] font-black uppercase text-slate-500 tracking-wider mt-1.5 leading-none animate-pulse">
-            Cleaning
-          </span>
-        )}
+
       </div>
     );
   };

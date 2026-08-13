@@ -125,15 +125,15 @@ export const InventoryReports: React.FC = () => {
             🔥 Fast Moving Items Today
           </span>
           <div className="flex flex-col gap-2">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Full Cream Milk (Aavin)</span>
               <span className="text-success font-black">45 ltr/day</span>
             </div>
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Ponni Rice (Super Grade)</span>
               <span className="text-success font-black">18 kg/day</span>
             </div>
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Fresh Coimbatore Tomatoes</span>
               <span className="text-success font-black">15 kg/day</span>
             </div>
@@ -146,15 +146,15 @@ export const InventoryReports: React.FC = () => {
             ⚠️ Slow Moving / Aging Stock
           </span>
           <div className="flex flex-col gap-2">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Filter Coffee Powder Blend</span>
               <span className="text-danger font-black">1.8 kg/day (Critical stock)</span>
             </div>
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Pure Ghee gold tub</span>
               <span className="text-danger font-black">3.5 ltr/day (Low stock)</span>
             </div>
-            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-brandBg/25 border border-primary/5 rounded-xl">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-800 p-2 bg-[#FFF8F2]/25 border border-primary/5 rounded-xl">
               <span>Malai Paneer Cubes</span>
               <span className="text-danger font-black">4 kg/day (Near expiry)</span>
             </div>

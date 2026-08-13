@@ -156,7 +156,7 @@ export const StockAdjustments: React.FC = () => {
             {adjustments.slice().reverse().map((adj) => {
               const item = items.find((i) => i.id === adj.itemId);
               return (
-                <div key={adj.id} className="bg-brandBg/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-1.5">
+                <div key={adj.id} className="bg-[#FFF8F2]/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-1.5">
                   <div className="flex justify-between items-start text-xs">
                     <span className="font-black text-slate-800">{item?.name}</span>
                     <span className="text-[10px] font-black text-slate-500">{adj.date}</span>

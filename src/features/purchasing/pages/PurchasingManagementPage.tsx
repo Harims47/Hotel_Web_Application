@@ -1,14 +1,8 @@
 import React from 'react';
 import { usePurchasingStore } from '../store/purchasingStore';
-import { PurchasingOverview } from '../components/PurchasingOverview';
-import { PurchaseRequests } from '../components/PurchaseRequests';
 import { PurchaseOrders } from '../components/PurchaseOrders';
 import { GoodsReceipt } from '../components/GoodsReceipt';
 import { SuppliersDirectory } from '../components/SuppliersDirectory';
-import { ApprovalsWorkflow } from '../components/ApprovalsWorkflow';
-import { VendorPerformance } from '../components/VendorPerformance';
-import { ProcurementAnalytics } from '../components/ProcurementAnalytics';
-import { ProcurementReports } from '../components/ProcurementReports';
 import { MapPin, Calendar, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -22,19 +16,12 @@ export const PurchasingManagementPage: React.FC = () => {
     purchaseOrders
   } = usePurchasingStore();
 
-  const pendingApprovalsCount = purchaseRequests.filter(r => r.status === 'Submitted').length;
-  const openOrdersCount = purchaseOrders.filter(o => o.status === 'Sent' || o.status === 'Approved').length;
+
 
   const tabs = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'requests', label: 'Purchase Requests' },
     { id: 'orders', label: 'Purchase Orders' },
     { id: 'grn', label: 'Goods Receipt (GRN)' },
-    { id: 'suppliers', label: 'Suppliers' },
-    { id: 'approvals', label: 'Approvals Workflow' },
-    { id: 'performance', label: 'Vendor Performance' },
-    { id: 'analytics', label: 'Procurement Analytics' },
-    { id: 'reports', label: 'Reports' }
+    { id: 'suppliers', label: 'Suppliers' }
   ];
 
   const handleRefresh = () => {
@@ -80,33 +67,6 @@ export const PurchasingManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Live Ribbon */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white border border-primary/10 rounded-2xl px-5 py-3 shadow-sm select-none">
-        <div className="flex items-center gap-2 border-r border-slate-100 last:border-none py-1">
-          <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse shrink-0" />
-          <span className="text-[10px] font-black text-slate-800 uppercase tracking-wide">
-            96% On-Time Deliveries
-          </span>
-        </div>
-        <div className="flex items-center gap-2 border-r border-slate-100 last:border-none py-1 pl-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-danger animate-pulse shrink-0" />
-          <span className="text-[10px] font-black text-slate-800 uppercase tracking-wide">
-            {pendingApprovalsCount} PRs Pending Approval
-          </span>
-        </div>
-        <div className="flex items-center gap-2 border-r border-slate-100 last:border-none py-1 pl-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" />
-          <span className="text-[10px] font-black text-slate-800 uppercase tracking-wide">
-            {openOrdersCount} Active Purchase Orders
-          </span>
-        </div>
-        <div className="flex items-center gap-2 last:border-none py-1 pl-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" />
-          <span className="text-[10px] font-black text-slate-800 uppercase tracking-wide">
-            5.6% Procurement Savings
-          </span>
-        </div>
-      </div>
 
       {/* Tabs */}
       <div className="flex overflow-x-auto gap-2 border-b border-primary/10 pb-1 scrollbar-none select-none">
@@ -127,15 +87,9 @@ export const PurchasingManagementPage: React.FC = () => {
 
       {/* Tab contents */}
       <div className="flex-1">
-        {activeTab === 'overview' && <PurchasingOverview />}
-        {activeTab === 'requests' && <PurchaseRequests />}
         {activeTab === 'orders' && <PurchaseOrders />}
         {activeTab === 'grn' && <GoodsReceipt />}
         {activeTab === 'suppliers' && <SuppliersDirectory />}
-        {activeTab === 'approvals' && <ApprovalsWorkflow />}
-        {activeTab === 'performance' && <VendorPerformance />}
-        {activeTab === 'analytics' && <ProcurementAnalytics />}
-        {activeTab === 'reports' && <ProcurementReports />}
       </div>
 
     </div>

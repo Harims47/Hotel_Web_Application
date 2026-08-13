@@ -155,60 +155,82 @@ export const ReportViewer: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="flex flex-col justify-end">
-                  <button
-                    onClick={handleSaveFilter}
-                    className="h-10 bg-slate-50 border border-primary/10 hover:bg-slate-100 text-textColor rounded-xl text-[9px] font-black uppercase tracking-wider outline-none"
-                  >
-                    Save Filter settings
-                  </button>
-                </div>
+
               </div>
 
-              {/* Printable sheet mock preview */}
+              {/* Printable sheet — live data for Sales reports, static for others */}
               <div className="border border-primary/5 bg-[#FFF8F2]/30 rounded-2xl p-5 min-h-[160px] flex flex-col justify-between font-mono text-[9px] text-slate-700 leading-relaxed uppercase select-none">
-                <div>
-                  <span className="text-[10px] font-black block border-b border-primary/5 pb-2 text-slate-805">
-                    --- SRI ANNAPOORNA RESTAURANT OS ---
-                  </span>
-                  <span className="block mt-3">REPORT TYPE: {activeReport.name}</span>
-                  <span className="block mt-1">DATE FILTER: {dateRange} | DEPT: {department}</span>
-                  <span className="block mt-1">BRANCH LOCATION: GANDHIPURAM HQ</span>
+                {(() => {
+                  // For Sales and Finance category reports, render live POS data
+                  const isLiveReport = activeReport.category === 'Sales' || activeReport.category === 'Finance' || activeReport.category === 'Executive';
                   
-                  <span className="block border-t border-dashed border-slate-300 pt-3 mt-4">
-                    [Mock Data Spool Output: Reconciled ledger yields balanced]
-                  </span>
-                </div>
+                  if (!isLiveReport) {
+                    return (
+                      <div>
+                        <span className="text-[10px] font-black block border-b border-primary/5 pb-2 text-slate-805">
+                          --- SRI ANNAPOORNA RESTAURANT OS ---
+                        </span>
+                        <span className="block mt-3">REPORT TYPE: {activeReport.name}</span>
+                        <span className="block mt-1">DATE FILTER: {dateRange} | DEPT: {department}</span>
+                        <span className="block mt-1">BRANCH LOCATION: GANDHIPURAM HQ</span>
+                        <span className="block border-t border-dashed border-slate-300 pt-3 mt-4">
+                          Report data available after module configuration.
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  // Live aggregation from completed POS transactions
+                  let orders: any[] = [];
+                  try { orders = JSON.parse(localStorage.getItem('dineflow_recent_orders') || '[]'); } catch {}
+                  const completed = orders.filter((o: any) => o.status === 'completed');
+                  const totalRevenue = completed.reduce((s: number, o: any) => s + (o.total || 0), 0);
+                  const cashTotal = completed.filter((o: any) => (o.financeChannel || o.paymentMethod || '') === 'cash').reduce((s: number, o: any) => s + (o.total || 0), 0);
+                  const upiTotal = completed.filter((o: any) => (o.financeChannel || o.paymentMethod || '') === 'upi').reduce((s: number, o: any) => s + (o.total || 0), 0);
+                  const cardTotal = completed.filter((o: any) => (o.financeChannel || o.paymentMethod || '') === 'card').reduce((s: number, o: any) => s + (o.total || 0), 0);
+                  const avgTicket = completed.length > 0 ? Math.round(totalRevenue / completed.length) : 0;
+                  const now = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+                  return (
+                    <div className="flex flex-col gap-0">
+                      <span className="text-[10px] font-black block border-b border-primary/5 pb-2 text-slate-805">
+                        --- SRI ANNAPOORNA RESTAURANT OS ---
+                      </span>
+                      <span className="block mt-3">REPORT TYPE: {activeReport.name}</span>
+                      <span className="block mt-1">DATE FILTER: {dateRange} | GENERATED: {now}</span>
+                      <span className="block border-t border-dashed border-slate-300 pt-3 mt-4">
+                        COMPLETED ORDERS     : {completed.length}
+                      </span>
+                      <span className="block mt-1">
+                        TOTAL REVENUE        : RS. {Math.round(totalRevenue).toLocaleString('en-IN')}
+                      </span>
+                      <span className="block border-t border-dashed border-slate-300 pt-2 mt-2">
+                        CASH PAYMENTS        : RS. {Math.round(cashTotal).toLocaleString('en-IN')}
+                      </span>
+                      <span className="block mt-1">
+                        UPI / DIGITAL        : RS. {Math.round(upiTotal).toLocaleString('en-IN')}
+                      </span>
+                      <span className="block mt-1">
+                        CARD TERMINALS       : RS. {Math.round(cardTotal).toLocaleString('en-IN')}
+                      </span>
+                      <span className="block border-t border-dashed border-slate-300 pt-2 mt-2">
+                        AVERAGE TICKET SIZE  : RS. {avgTicket.toLocaleString('en-IN')}
+                      </span>
+                      {completed.length === 0 && (
+                        <span className="block mt-3 text-textColor-muted">
+                          NO COMPLETED TRANSACTIONS YET. COMPLETE A POS ORDER TO SEE LIVE DATA.
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <span className="text-[7.5px] text-textColor-muted font-bold block mt-6 text-right">
-                  System compiled on 30 July 2026 01:22 PM
+                  Live data — compiled from POS transactions
                 </span>
               </div>
 
-              {/* Action buttons download */}
-              <div className="flex flex-wrap items-center gap-3 border-t border-primary/5 pt-4">
-                <button
-                  onClick={() => handleDownload('PDF')}
-                  className="flex-1 h-9 bg-primary hover:bg-primary-dark text-white rounded-lg text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-premium outline-none"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </button>
 
-                <button
-                  onClick={() => handleDownload('Excel')}
-                  className="flex-1 h-9 bg-slate-50 border border-primary/10 hover:bg-slate-100 text-textColor rounded-lg text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 outline-none"
-                >
-                  <span>Export Excel</span>
-                </button>
-
-                <button
-                  onClick={() => handleDownload('CSV')}
-                  className="flex-1 h-9 bg-slate-50 border border-primary/10 hover:bg-slate-100 text-textColor rounded-lg text-[9px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 outline-none"
-                >
-                  <span>Export CSV</span>
-                </button>
-              </div>
 
             </div>
           )}

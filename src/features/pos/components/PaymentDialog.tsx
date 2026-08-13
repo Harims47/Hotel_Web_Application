@@ -154,7 +154,7 @@ export const PaymentDialog: React.FC<PaymentDialogProps> = ({
 
                   {/* Change due summary */}
                   {cashTendered && (
-                    <div className="mt-2.5 p-3 rounded-xl border border-primary/5 bg-brandBg/20 select-none">
+                    <div className="mt-2.5 p-3 rounded-xl border border-primary/5 bg-[#FFF8F2]/20 select-none">
                       <p className="text-[8px] font-extrabold text-textColor-light uppercase tracking-wider">
                         Change Due
                       </p>
@@ -165,7 +165,7 @@ export const PaymentDialog: React.FC<PaymentDialogProps> = ({
                   )}
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center p-5 border border-dashed border-primary/10 rounded-2xl bg-brandBg/5 text-center flex-1">
+                <div className="flex flex-col items-center justify-center p-5 border border-dashed border-primary/10 rounded-2xl bg-[#FFF8F2]/5 text-center flex-1">
                   <Smartphone className="w-8 h-8 text-primary animate-bounce" />
                   <p className="text-[9px] font-extrabold text-textColor-muted mt-2 max-w-[120px] leading-relaxed">
                     UPI Terminal active. Direct QR scans or PhonePe verification ready.

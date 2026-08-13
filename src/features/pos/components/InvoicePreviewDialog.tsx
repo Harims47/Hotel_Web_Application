@@ -42,7 +42,7 @@ export const InvoicePreviewDialog: React.FC<InvoicePreviewDialogProps> = ({
         </div>
 
         {/* Mock Thermal Invoice Scroll */}
-        <div className="p-6 bg-brandBg/10 border-b border-primary/5 flex-1 max-h-[380px] overflow-y-auto font-mono text-textColor text-[11px] leading-relaxed">
+        <div className="p-6 bg-[#FFF8F2]/10 border-b border-primary/5 flex-1 max-h-[380px] overflow-y-auto font-mono text-textColor text-[11px] leading-relaxed">
           <div className="text-center border-b border-dashed border-primary/20 pb-4 mb-4">
             <h5 className="font-extrabold text-sm tracking-tight text-textColor select-none">
               {profile.name.toUpperCase()}
@@ -131,7 +131,7 @@ export const InvoicePreviewDialog: React.FC<InvoicePreviewDialogProps> = ({
 
         {/* Discount Modifier & Submit triggers */}
         <div className="p-4 bg-white flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-3 border border-primary/10 p-2.5 rounded-xl bg-brandBg/20 select-none">
+          <div className="flex items-center justify-between gap-3 border border-primary/10 p-2.5 rounded-xl bg-[#FFF8F2]/20 select-none">
             <span className="text-[10px] font-extrabold text-textColor-muted uppercase tracking-wider">
               Apply Discount (%)
             </span>

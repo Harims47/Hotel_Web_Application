@@ -239,8 +239,8 @@ const getInitialData = (): DashboardData => {
           { day: 'Sun', revenue: 184000, expenses: 95000 },
         ],
         categorySales: [
-          { category: 'South Indian Veg', value: 45000, percentage: 36, color: '#FC8019' },
-          { category: 'Chettinad Special', value: 38000, percentage: 30, color: '#FF9F43' },
+          { category: 'South Indian Veg', value: 45000, percentage: 36, color: '#DC2626' },
+          { category: 'Chettinad Special', value: 38000, percentage: 30, color: '#F59E0B' },
           { category: 'Beverages', value: 25000, percentage: 20, color: '#22C55E' },
           { category: 'Desserts & Sweets', value: 16850, percentage: 14, color: '#EF4444' },
         ],
@@ -262,8 +262,8 @@ const getInitialData = (): DashboardData => {
           { day: 'Sun', revenue: 310000, expenses: 160000 },
         ],
         categorySales: [
-          { category: 'South Indian Veg', value: 85000, percentage: 40, color: '#FC8019' },
-          { category: 'Chettinad Special', value: 65000, percentage: 31, color: '#FF9F43' },
+          { category: 'South Indian Veg', value: 85000, percentage: 40, color: '#DC2626' },
+          { category: 'Chettinad Special', value: 65000, percentage: 31, color: '#F59E0B' },
           { category: 'Beverages', value: 38000, percentage: 18, color: '#22C55E' },
           { category: 'Desserts & Sweets', value: 22500, percentage: 11, color: '#EF4444' },
         ],
@@ -315,8 +315,8 @@ const getInitialData = (): DashboardData => {
           { day: 'Sun', revenue: 80000, expenses: 50000 },
         ],
         categorySales: [
-          { category: 'South Indian Veg', value: 25000, percentage: 45, color: '#FC8019' },
-          { category: 'Chettinad Special', value: 15000, percentage: 27, color: '#FF9F43' },
+          { category: 'South Indian Veg', value: 25000, percentage: 45, color: '#DC2626' },
+          { category: 'Chettinad Special', value: 15000, percentage: 27, color: '#F59E0B' },
           { category: 'Beverages', value: 10000, percentage: 18, color: '#22C55E' },
           { category: 'Desserts & Sweets', value: 5000, percentage: 10, color: '#EF4444' },
         ],

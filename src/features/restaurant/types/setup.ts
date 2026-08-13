@@ -41,7 +41,7 @@ export interface TableConfig {
   number: string;
   capacity: number;
   shape: 'round' | 'square' | 'rectangle' | 'large-family' | 'private-cabin' | 'bar-counter' | 'entrance' | 'waiting' | 'wash' | 'cash' | 'kitchen';
-  status: 'available' | 'occupied' | 'reserved' | 'cleaning' | 'inactive';
+  status: 'available' | 'occupied' | 'reserved' | 'bill-requested' | 'inactive';
   x: number;
   y: number;
   

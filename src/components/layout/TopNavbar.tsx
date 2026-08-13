@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, ChevronDown } from 'lucide-react';
+import { Menu, ChevronDown, Sun, Moon } from 'lucide-react';
 import { Breadcrumb } from './Breadcrumb';
 import { NotificationDropdown } from './NotificationDropdown';
 import { UserMenu } from './UserMenu';
@@ -21,6 +21,25 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved === 'dark';
+      return document.documentElement.classList.contains('dark');
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [darkMode]);
 
   const branches = useRestaurantStore((state) => state.branches);
   const activeBranchCode = useRestaurantStore((state) => state.activeBranchCode);
@@ -63,7 +82,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   };
 
   return (
-    <header className="h-16 border-b border-primary/10 bg-white/80 backdrop-blur-md sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between">
+    <header className="h-16 border-b border-primary/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30 px-4 md:px-6 flex items-center justify-between transition-colors duration-200">
       {/* Left side: Mobile Toggle, Desktop Toggle, Logo, Breadcrumb, Branch Dropdown */}
       <div className="flex items-center gap-3">
         {/* Mobile Toggle */}
@@ -102,7 +121,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
             {activeBranch && (
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-primary/10 bg-brandBg/30 hover:bg-primary/5 text-xs font-extrabold text-textColor select-none transition-all duration-150 outline-none"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-primary/10 bg-[#FFF8F2]/30 hover:bg-primary/5 text-xs font-extrabold text-textColor select-none transition-all duration-150 outline-none"
               >
                 <span>🍽</span>
                 <span>{profileName}</span>
@@ -143,17 +162,25 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         </div>
       </div>
 
-      {/* Right side: Shift details, Notification, User dropdown */}
+      {/* Right side: Shift details, Theme toggle, Notification, User dropdown */}
       <div className="flex items-center gap-3.5">
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/5 bg-primary-50/50 text-[11px] font-bold text-primary">
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/10 bg-slate-100/50 dark:bg-slate-800/50 text-[11px] font-bold text-slate-600 dark:text-slate-300">
           <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
           <span>{getShiftName()}</span>
-          <span className="text-textColor-light/60">•</span>
+          <span className="text-slate-400">•</span>
           <span>{getFormattedDate()}</span>
         </div>
 
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          className="flex items-center justify-center w-9 h-9 rounded-xl border border-primary/10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 outline-none transition-colors duration-150"
+          title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+
         <NotificationDropdown />
-        <div className="h-6 w-px bg-primary/10" />
+        <div className="h-6 w-px bg-slate-200 dark:bg-slate-800" />
         <UserMenu />
       </div>
     </header>

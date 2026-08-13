@@ -9,7 +9,6 @@ import {
   CheckSquare, 
   AlertTriangle 
 } from 'lucide-react';
-import { dashboardDataService } from '../../../services/mock/dashboard.data';
 
 interface StatCardProps {
   title: string;
@@ -59,16 +58,27 @@ const StatCard: React.FC<StatCardProps> = ({
   );
 };
 
-export const DashboardStatsGrid: React.FC = () => {
-  const kpis = dashboardDataService.getKPIs();
-  const lowStockCount = dashboardDataService.getInventoryAlerts().length;
+interface DashboardStatsGridProps {
+  kpis: {
+    sales: number;
+    orders: number;
+    customers: number;
+    avgBill: number;
+    occupiedTables: number;
+    totalTables: number;
+    lowStockCount: number;
+  };
+}
+
+export const DashboardStatsGrid: React.FC<DashboardStatsGridProps> = ({ kpis }) => {
+  const lowStockCount = kpis.lowStockCount;
 
   const cards = [
     {
       title: "Today's Sales",
       value: `₹${kpis.sales.toLocaleString('en-IN')}`,
       desc: 'Gross operational billing',
-      change: '+12.4%',
+      change: '',
       isPositive: true,
       icon: TrendingUp,
       colorClass: 'bg-primary/5 text-primary',
@@ -77,7 +87,7 @@ export const DashboardStatsGrid: React.FC = () => {
       title: "Today's Orders",
       value: `${kpis.orders} KOTs`,
       desc: 'Total active orders',
-      change: '+8.3%',
+      change: '',
       isPositive: true,
       icon: ShoppingBag,
       colorClass: 'bg-secondary/15 text-secondary-dark',
@@ -86,7 +96,7 @@ export const DashboardStatsGrid: React.FC = () => {
       title: 'Customers Served',
       value: kpis.customers,
       desc: 'Total table footfall',
-      change: '+15.2%',
+      change: '',
       isPositive: true,
       icon: Users,
       colorClass: 'bg-success/10 text-success',
@@ -95,7 +105,7 @@ export const DashboardStatsGrid: React.FC = () => {
       title: 'Avg Bill Value',
       value: `₹${kpis.avgBill}`,
       desc: 'Average purchase amount',
-      change: '-2.1%',
+      change: '',
       isPositive: false,
       icon: IndianRupee,
       colorClass: 'bg-primary/5 text-primary',

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useInventoryStore } from '../../inventory/store/inventoryStore';
 
 export interface PurchaseRequest {
   id: string;
@@ -228,20 +229,34 @@ export const usePurchasingStore = create<PurchasingState>((set, get) => {
       localStorage.setItem('sri_purchasing_orders', JSON.stringify(orders));
 
       // Connected Workflow 1: Increment inventory items quantity
-      const invItemsStr = localStorage.getItem('sri_inventory_items') || '[]';
+      // Read from the shared dineflow_inventory_items key (established in Phase 1)
+      const invItemsStr = localStorage.getItem('dineflow_inventory_items') || '[]';
       try {
         const items = JSON.parse(invItemsStr);
+        const resolveItemStatus = (current: number, min: number) => {
+          if (current <= 0) return 'out-of-stock';
+          if (current <= min * 0.4) return 'critical';
+          if (current <= min) return 'low';
+          return 'healthy';
+        };
         const updatedItems = items.map((item: any) => {
-          if (item.name.toLowerCase().includes(grn.item.toLowerCase())) {
+          // Match by name substring (case-insensitive) — e.g. PO item "Tomatoes" matches inventory "Fresh Coimbatore Tomatoes"
+          if (item.name.toLowerCase().includes(grn.item.toLowerCase()) ||
+              grn.item.toLowerCase().includes(item.name.toLowerCase())) {
             const currentStockNum = parseFloat(item.currentStock) || 0;
+            const nextStock = currentStockNum + grn.receivedQty;
             return {
               ...item,
-              currentStock: `${currentStockNum + grn.receivedQty} ${item.unit || 'kg'}`
+              currentStock: nextStock,
+              status: resolveItemStatus(nextStock, item.minStock || 0)
             };
           }
           return item;
         });
-        localStorage.setItem('sri_inventory_items', JSON.stringify(updatedItems));
+        // Persist to shared localStorage key
+        localStorage.setItem('dineflow_inventory_items', JSON.stringify(updatedItems));
+        // Force-sync the live Zustand inventory store so the Inventory UI updates immediately
+        useInventoryStore.setState({ items: updatedItems });
       } catch (err) {
         console.error('Error auto updating inventory stock:', err);
       }

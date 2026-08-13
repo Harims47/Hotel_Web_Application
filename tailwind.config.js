@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,19 +9,19 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#FC8019',
-          light: '#ff9742',
-          dark: '#e06b0d',
-          50: '#fff5ec',
-          100: '#ffe6d3',
-          200: '#ffd0aa',
-          300: '#ffb076',
-          400: '#ff8a3c',
-          500: '#FC8019',
-          600: '#e76707',
-          700: '#bf4f05',
-          800: '#983e0a',
-          900: '#7a340b',
+          DEFAULT: '#dc2626',
+          light: '#ef4444',
+          dark: '#b91c1c',
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
         },
         secondary: {
           DEFAULT: '#FF9F43',
@@ -49,17 +50,18 @@ export default {
           DEFAULT: '#1F2937',
           muted: '#6B7280',
           light: '#9CA3AF',
-        }
+        },
+        darkBorder: '#e2e8f0',
       },
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        'premium': '0 4px 20px -2px rgba(252, 128, 25, 0.05), 0 2px 12px -1px rgba(0, 0, 0, 0.03)',
-        'premium-hover': '0 10px 30px -4px rgba(252, 128, 25, 0.12), 0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-        'glass': '0 8px 32px 0 rgba(252, 128, 25, 0.03)',
-        'glow': '0 0 15px 2px rgba(252, 128, 25, 0.2)',
+        'premium': '0 4px 20px -2px rgba(220, 38, 38, 0.05), 0 2px 12px -1px rgba(0, 0, 0, 0.03)',
+        'premium-hover': '0 10px 30px -4px rgba(220, 38, 38, 0.12), 0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.03)',
+        'glow': '0 0 15px 2px rgba(220, 38, 38, 0.15)',
       },
       backdropBlur: {
         'xs': '2px',

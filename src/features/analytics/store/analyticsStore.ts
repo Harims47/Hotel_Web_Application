@@ -115,14 +115,14 @@ const SEED_DATA: Record<string, BranchMetrics> = {
       { month: 'Jul', revenue: 3450000, profit: 752000 }
     ],
     paymentDistribution: [
-      { method: 'UPI Pay', amount: 62425, percentage: 50, color: '#FC8019' },
-      { method: 'Cash', amount: 37455, percentage: 30, color: '#FF9F43' },
+      { method: 'UPI Pay', amount: 62425, percentage: 50, color: '#DC2626' },
+      { method: 'Cash', amount: 37455, percentage: 30, color: '#F59E0B' },
       { method: 'Cards', amount: 18727, percentage: 15, color: '#22C55E' },
       { method: 'Wallets', amount: 6243, percentage: 5, color: '#EF4444' }
     ],
     categorySales: [
-      { category: 'Breakfast Veg', value: 45000, margin: 68, color: '#FC8019' },
-      { category: 'Lunch Meals', value: 38000, margin: 55, color: '#FF9F43' },
+      { category: 'Breakfast Veg', value: 45000, margin: 68, color: '#DC2626' },
+      { category: 'Lunch Meals', value: 38000, margin: 55, color: '#F59E0B' },
       { category: 'Dinner Specials', value: 25000, margin: 58, color: '#22C55E' },
       { category: 'Beverages', value: 16850, margin: 74, color: '#EF4444' }
     ],
@@ -226,14 +226,14 @@ const SEED_DATA: Record<string, BranchMetrics> = {
       { month: 'Jul', revenue: 5800000, profit: 1357000 }
     ],
     paymentDistribution: [
-      { method: 'UPI Pay', amount: 115775, percentage: 55, color: '#FC8019' },
-      { method: 'Cash', amount: 42100, percentage: 20, color: '#FF9F43' },
+      { method: 'UPI Pay', amount: 115775, percentage: 55, color: '#DC2626' },
+      { method: 'Cash', amount: 42100, percentage: 20, color: '#F59E0B' },
       { method: 'Cards', amount: 42100, percentage: 20, color: '#22C55E' },
       { method: 'Wallets', amount: 10525, percentage: 5, color: '#EF4444' }
     ],
     categorySales: [
-      { category: 'Breakfast Veg', value: 65000, margin: 70, color: '#FC8019' },
-      { category: 'Lunch Meals', value: 72000, margin: 58, color: '#FF9F43' },
+      { category: 'Breakfast Veg', value: 65000, margin: 70, color: '#DC2626' },
+      { category: 'Lunch Meals', value: 72000, margin: 58, color: '#F59E0B' },
       { category: 'Dinner Specials', value: 48000, margin: 60, color: '#22C55E' },
       { category: 'Beverages', value: 25500, margin: 76, color: '#EF4444' }
     ],
@@ -324,14 +324,14 @@ const SEED_DATA: Record<string, BranchMetrics> = {
       { month: 'Jul', revenue: 2800000, profit: 574000 }
     ],
     paymentDistribution: [
-      { method: 'UPI Pay', amount: 44280, percentage: 45, color: '#FC8019' },
-      { method: 'Cash', amount: 39360, percentage: 40, color: '#FF9F43' },
+      { method: 'UPI Pay', amount: 44280, percentage: 45, color: '#DC2626' },
+      { method: 'Cash', amount: 39360, percentage: 40, color: '#F59E0B' },
       { method: 'Cards', amount: 9840, percentage: 10, color: '#22C55E' },
       { method: 'Wallets', amount: 4920, percentage: 5, color: '#EF4444' }
     ],
     categorySales: [
-      { category: 'Breakfast Veg', value: 32000, margin: 66, color: '#FC8019' },
-      { category: 'Lunch Meals', value: 34000, margin: 54, color: '#FF9F43' },
+      { category: 'Breakfast Veg', value: 32000, margin: 66, color: '#DC2626' },
+      { category: 'Lunch Meals', value: 34000, margin: 54, color: '#F59E0B' },
       { category: 'Dinner Specials', value: 22000, margin: 56, color: '#22C55E' },
       { category: 'Beverages', value: 10400, margin: 72, color: '#EF4444' }
     ],

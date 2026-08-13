@@ -24,9 +24,9 @@ export const FinanceAnalytics: React.FC = () => {
 
   // Expense distribution array
   const expensesList = [
-    { name: 'Raw Material Ingredients', value: foodCost, color: '#FC8019', pct: Math.round((foodCost / totalExpenses) * 100) },
+    { name: 'Raw Material Ingredients', value: foodCost, color: '#DC2626', pct: Math.round((foodCost / totalExpenses) * 100) },
     { name: 'Kitchen Staff Salaries', value: staffCosts, color: '#22C55E', pct: Math.round((staffCosts / totalExpenses) * 100) },
-    { name: 'Delivery Portals Commissions', value: deliveryComms, color: '#FF9F43', pct: Math.round((deliveryComms / totalExpenses) * 100) }
+    { name: 'Delivery Portals Commissions', value: deliveryComms, color: '#F59E0B', pct: Math.round((deliveryComms / totalExpenses) * 100) }
   ];
 
   return (

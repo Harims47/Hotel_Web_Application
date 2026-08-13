@@ -151,7 +151,7 @@ export const useReportsStore = create<ReportsState>((set, get) => {
         size: '1.4 MB',
         user: 'admin.annapoorna'
       };
-      const updated = [newEvent, ...get().exportHistory];
+      const updated = [newExport, ...get().exportHistory];
       localStorage.setItem('sri_reports_exports', JSON.stringify(updated));
       set({ exportHistory: updated });
     }

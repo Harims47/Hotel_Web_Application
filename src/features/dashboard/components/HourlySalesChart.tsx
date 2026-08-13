@@ -83,8 +83,8 @@ export const HourlySalesChart: React.FC = () => {
           {/* Gradient Fill Definition */}
           <defs>
             <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FC8019" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#FC8019" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#DC2626" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#DC2626" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -99,7 +99,7 @@ export const HourlySalesChart: React.FC = () => {
                   y1={gridY}
                   x2={width - paddingRight}
                   y2={gridY}
-                  stroke="rgba(252, 128, 25, 0.06)"
+                  stroke="rgba(220, 38, 38, 0.06)"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
@@ -123,7 +123,7 @@ export const HourlySalesChart: React.FC = () => {
           <path
             d={linePath}
             fill="none"
-            stroke="#FC8019"
+            stroke="#DC2626"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -147,8 +147,8 @@ export const HourlySalesChart: React.FC = () => {
                 cx={p.x}
                 cy={p.y}
                 r={hoveredIdx === idx ? '5' : '3.5'}
-                fill={hoveredIdx === idx ? '#FC8019' : '#FFFFFF'}
-                stroke="#FC8019"
+                fill={hoveredIdx === idx ? '#DC2626' : '#FFFFFF'}
+                stroke="#DC2626"
                 strokeWidth={hoveredIdx === idx ? '2' : '1.8'}
                 className="pointer-events-none transition-all duration-150"
               />

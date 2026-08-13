@@ -5,9 +5,8 @@ import { CashManagement } from '../components/CashManagement';
 import { SalesReconciliation } from '../components/SalesReconciliation';
 import { ExpensesLedger } from '../components/ExpensesLedger';
 import { SupplierPayments } from '../components/SupplierPayments';
-import { PayrollLedger } from '../components/PayrollLedger';
 import { TaxesGST } from '../components/TaxesGST';
-import { ProfitLoss } from '../components/ProfitLoss';
+
 import { FinanceReports } from '../components/FinanceReports';
 import { MapPin, Calendar, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
@@ -32,9 +31,7 @@ export const FinanceManagementPage: React.FC = () => {
     { id: 'reconciliation', label: 'Reconciliation' },
     { id: 'expenses', label: 'Expenses' },
     { id: 'suppliers', label: 'Supplier Dues' },
-    { id: 'payroll', label: 'Payroll Summaries' },
     { id: 'taxes', label: 'GST Tax' },
-    { id: 'profitloss', label: 'P&L Waterfall' },
     { id: 'reports', label: 'Reports' }
   ];
 
@@ -148,9 +145,7 @@ export const FinanceManagementPage: React.FC = () => {
         {activeTab === 'reconciliation' && <SalesReconciliation />}
         {activeTab === 'expenses' && <ExpensesLedger />}
         {activeTab === 'suppliers' && <SupplierPayments />}
-        {activeTab === 'payroll' && <PayrollLedger />}
         {activeTab === 'taxes' && <TaxesGST />}
-        {activeTab === 'profitloss' && <ProfitLoss />}
         {activeTab === 'reports' && <FinanceReports />}
       </div>
 

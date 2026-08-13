@@ -124,7 +124,7 @@ export const MenuPreviewDialog: React.FC<MenuPreviewDialogProps> = ({ onClose })
                 placeholder="Search food items..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-6.5 pr-2 py-1 text-[9.5px] font-semibold rounded bg-brandBg/60 border border-primary/5 focus:outline-none focus:bg-white h-7 leading-none"
+                className="w-full pl-6.5 pr-2 py-1 text-[9.5px] font-semibold rounded bg-[#FFF8F2]/60 border border-primary/5 focus:outline-none focus:bg-white h-7 leading-none"
               />
             </div>
 
@@ -155,7 +155,7 @@ export const MenuPreviewDialog: React.FC<MenuPreviewDialogProps> = ({ onClose })
                   className={`px-2.5 py-1 rounded-full text-[8.5px] font-black uppercase transition-all whitespace-nowrap outline-none border ${
                     isActive
                       ? 'bg-primary text-white border-primary shadow-sm'
-                      : 'bg-brandBg/30 text-textColor-muted border-primary/5 hover:border-primary/15'
+                      : 'bg-[#FFF8F2]/30 text-textColor-muted border-primary/5 hover:border-primary/15'
                   }`}
                 >
                   {cat}
@@ -200,7 +200,7 @@ export const MenuPreviewDialog: React.FC<MenuPreviewDialogProps> = ({ onClose })
                 </div>
 
                 {/* Visual Image container & Add trigger */}
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-brandBg/25 shrink-0 select-none">
+                <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-[#FFF8F2]/25 shrink-0 select-none">
                   <img
                     src={item.image}
                     alt={item.name}

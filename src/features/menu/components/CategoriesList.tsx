@@ -125,7 +125,7 @@ export const CategoriesList: React.FC<CategoriesListProps> = ({
               <div className="flex justify-between items-start gap-1.5">
                 <div className="flex items-center gap-3 min-w-0">
                   {cat.image ? (
-                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-brandBg/25 shrink-0 border border-primary/5">
+                    <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#FFF8F2]/25 shrink-0 border border-primary/5">
                       <img src={cat.image} className="w-full h-full object-cover" />
                       <span className="absolute bottom-0.5 right-0.5 text-[9px] bg-white/95 rounded px-0.5 leading-none font-semibold border border-primary/5">{cat.emoji}</span>
                     </div>

@@ -148,7 +148,7 @@ export const ModifierDialog: React.FC<ModifierDialogProps> = ({
                     className={`px-2.5 py-1.5 rounded-lg text-[9px] font-extrabold transition-all border outline-none ${
                       isActive
                         ? 'bg-primary/15 border-primary/25 text-primary'
-                        : 'bg-brandBg/35 border-primary/5 text-textColor-muted hover:border-primary/15'
+                        : 'bg-[#FFF8F2]/35 border-primary/5 text-textColor-muted hover:border-primary/15'
                     }`}
                   >
                     {note}

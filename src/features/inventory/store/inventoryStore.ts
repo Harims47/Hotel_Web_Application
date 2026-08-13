@@ -31,7 +31,6 @@ interface InventoryState {
   transferStock: (transfer: Omit<StockTransfer, 'id' | 'date'>) => void;
   logWaste: (waste: Omit<WasteEntry, 'id' | 'date'>) => void;
   commitAudit: (audit: Omit<StockAudit, 'id' | 'date' | 'variancePct'>) => void;
-  deductIngredientsForOrder: (itemName: string, quantity: number) => void;
   addSupplier: (supplier: Omit<Supplier, 'id' | 'outstandingAmount' | 'lateDeliveriesCount' | 'avgDeliveryHrs'>) => void;
 }
 
@@ -541,67 +540,6 @@ export const useInventoryStore = create<InventoryState>((set, get) => {
       toast.success(`Stock physical audit committed. Variance: ${pct.toFixed(1)}%`);
     },
 
-    deductIngredientsForOrder: (itemName, quantity) => {
-      // simulated recipe map: menu item -> ingredient id deductions
-      const recipes: { [menuItemName: string]: { itemId: string; amount: number }[] } = {
-        'Masala Dosa': [
-          { itemId: 'item-1', amount: 0.2 }, // Ponni Rice (kg)
-          { itemId: 'item-3', amount: 0.015 }, // Ghee (ltr)
-          { itemId: 'item-6', amount: 0.02 }, // Tomato (kg)
-        ],
-        'Idli': [
-          { itemId: 'item-1', amount: 0.15 },
-        ],
-        'Filter Coffee': [
-          { itemId: 'item-4', amount: 0.02 }, // Coffee powder
-          { itemId: 'item-5', amount: 0.15 } // Milk
-        ],
-        'Mini Meals': [
-          { itemId: 'item-1', amount: 0.25 },
-          { itemId: 'item-6', amount: 0.05 },
-          { itemId: 'item-7', amount: 1 } // Drumstick
-        ],
-        'Paneer Butter Masala': [
-          { itemId: 'item-8', amount: 0.25 }, // Paneer
-          { itemId: 'item-5', amount: 0.05 } // Cream/Milk
-        ]
-      };
-
-      const ingredients = recipes[itemName];
-      if (!ingredients) return;
-
-      const updatedItems = get().items.map((item) => {
-        const matchingIngredient = ingredients.find((i) => i.itemId === item.id);
-        if (matchingIngredient) {
-          const reduction = matchingIngredient.amount * quantity;
-          const nextStock = Math.max(0, item.currentStock - reduction);
-
-          // Log timeline activity
-          const activity: TimelineActivity = {
-            id: `act-${Date.now()}-${item.id}`,
-            itemId: item.id,
-            type: 'consumption',
-            qty: -reduction,
-            date: new Date().toISOString(),
-            description: `POS Checkout deduction for ${quantity}x ${itemName}`
-          };
-
-          const updatedTimeline = [...get().timeline, activity];
-          set({ timeline: updatedTimeline });
-          saveLocalStorageData('dineflow_inventory_timeline', updatedTimeline);
-
-          return {
-            ...item,
-            currentStock: nextStock,
-            status: resolveItemStatus(nextStock, item.minStock)
-          };
-        }
-        return item;
-      });
-
-      set({ items: updatedItems });
-      saveLocalStorageData('dineflow_inventory_items', updatedItems);
-    },
 
     addSupplier: (supplier) => {
       const newSup: Supplier = {

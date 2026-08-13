@@ -130,7 +130,7 @@ export const StockTransfers: React.FC = () => {
             {transfers.slice().reverse().map((trn) => {
               const item = items.find((i) => i.id === trn.itemId);
               return (
-                <div key={trn.id} className="bg-brandBg/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-1.5">
+                <div key={trn.id} className="bg-[#FFF8F2]/20 border border-primary/5 rounded-xl p-3.5 flex flex-col gap-1.5">
                   <div className="flex justify-between items-start text-xs">
                     <span className="font-black text-slate-800">{item?.name}</span>
                     <span className="text-[10px] font-black text-slate-500">{trn.date}</span>

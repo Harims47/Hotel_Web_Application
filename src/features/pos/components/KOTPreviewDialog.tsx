@@ -31,7 +31,7 @@ export const KOTPreviewDialog: React.FC<KOTPreviewDialogProps> = ({
         </div>
 
         {/* Mock Thermal KOT Slip */}
-        <div className="p-6 bg-brandBg/10 border-b border-primary/5 flex-1 max-h-[380px] overflow-y-auto font-mono text-textColor text-[11px] leading-relaxed">
+        <div className="p-6 bg-[#FFF8F2]/10 border-b border-primary/5 flex-1 max-h-[380px] overflow-y-auto font-mono text-textColor text-[11px] leading-relaxed">
           <div className="text-center border-b border-dashed border-primary/20 pb-4 mb-4">
             <h5 className="font-extrabold text-sm tracking-tight text-textColor select-none">
               SRI ANNAPOORNA

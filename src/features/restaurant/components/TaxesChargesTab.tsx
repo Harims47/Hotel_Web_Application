@@ -105,7 +105,7 @@ export const TaxesChargesTab: React.FC = () => {
             />
           </div>
 
-          <div className="flex gap-2 p-3 bg-brandBg/30 border border-primary/5 rounded-xl mt-1.5 items-start">
+          <div className="flex gap-2 p-3 bg-[#FFF8F2]/30 border border-primary/5 rounded-xl mt-1.5 items-start">
             <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
             <p className="text-[10px] text-textColor-muted leading-relaxed font-medium">
               Note: CGST + SGST represent Local sales levies (e.g. 5% total vegetarian tax). IGST governs out-of-state operations.
@@ -119,7 +119,7 @@ export const TaxesChargesTab: React.FC = () => {
             Restaurant Service Surcharge
           </span>
 
-          <div className="flex items-center justify-between p-3 border border-primary/5 rounded-xl bg-brandBg/20">
+          <div className="flex items-center justify-between p-3 border border-primary/5 rounded-xl bg-[#FFF8F2]/20">
             <div>
               <p className="text-xs font-bold text-textColor">Enable Service Charge</p>
               <p className="text-[10px] text-textColor-muted mt-0.5">
@@ -152,7 +152,7 @@ export const TaxesChargesTab: React.FC = () => {
             required
           />
 
-          <div className="flex gap-2 p-3 bg-brandBg/30 border border-primary/5 rounded-xl items-start mt-4">
+          <div className="flex gap-2 p-3 bg-[#FFF8F2]/30 border border-primary/5 rounded-xl items-start mt-4">
             <Percent className="w-4 h-4 text-primary shrink-0 mt-0.5" />
             <p className="text-[10px] text-textColor-muted leading-relaxed font-medium">
               Service charges are optional gratuity fees appended directly to the subtotal before GST calculation.

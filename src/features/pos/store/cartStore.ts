@@ -4,6 +4,11 @@ import { useRestaurantStore } from '../../restaurant/store/restaurantStore';
 import { dashboardDataService } from '../../../services/mock/dashboard.data';
 import { localStorageService } from '../../../services/mock/localStorage';
 import { toast } from 'sonner';
+import { useMenuStore } from '../../menu/store/menuStore';
+import { useInventoryStore } from '../../inventory/store/inventoryStore';
+import { useCRMStore } from '../../crm/store/crmStore';
+import { useFinanceStore } from '../../finance/store/financeStore';
+import { useKitchenStore } from '../../kitchen/store/kitchenStore';
 
 interface CartState {
   cartItems: CartItem[];
@@ -46,6 +51,18 @@ interface CartState {
 
 const HELD_KEY = 'dineflow_held_carts';
 const RECENT_ORDERS_KEY = 'dineflow_recent_orders';
+
+// ── Payment method normalizer ─────────────────────────────────────────────────
+// SINGLE canonical point: all UPI-family methods (PhonePe, GPay, Paytm, UPI)
+// map to the 'upi' finance channel. Cash → 'cash'. Card → 'card'.
+// Finance, Reconciliation, and Reports MUST use financeChannel, not raw paymentMethod.
+export const normalizePaymentChannel = (method: string): 'cash' | 'upi' | 'card' => {
+  const m = method.toLowerCase();
+  if (m === 'cash') return 'cash';
+  if (m === 'card') return 'card';
+  // UPI family: 'upi', 'phonePe', 'gpay', 'paytm', 'phonepe', etc.
+  return 'upi';
+};
 
 // Helper to calculate modifiers key unique mapping
 export const getModifiersKey = (modifiers: Modifier[], notes: string) => {
@@ -183,23 +200,40 @@ export const useCartStore = create<CartState>((set, get) => {
             }
 
             if (boundTable && boundTable.status === 'occupied') {
-              // Load from kitchen queue
-              const rawQueue = dashboardDataService.getKitchenQueue();
-              const orderForTable = rawQueue.find((o) => o.tableNumber === boundTable?.number && o.status !== 'ready');
-              if (orderForTable) {
-                nextCart = orderForTable.items.map((it, idx) => ({
-                  id: `kot-item-${idx}-${Math.random()}`,
-                  name: it.name,
-                  price: 100, // mock price estimate
-                  quantity: it.quantity,
-                  category: 'Meals',
-                  image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=150&h=100&q=80',
-                  veg: true,
-                  prepTime: 10,
-                  selectedModifiers: [],
-                  notes: '',
-                  isKOTPlaced: true,
-                }));
+              // Load from kitchen queue (dineflow_kitchen_orders)
+              const existingTickets = JSON.parse(localStorage.getItem('dineflow_kitchen_orders') || '[]');
+              const activeTickets = existingTickets.filter((t: any) => t.tableName === boundTable?.number && t.status !== 'completed' && t.status !== 'cancelled');
+              
+              if (activeTickets.length > 0) {
+                const foodItems = useMenuStore.getState().foodItems;
+                const tempCart: CartItem[] = [];
+                
+                activeTickets.forEach((ticket: any) => {
+                  ticket.items.forEach((it: any, idx: number) => {
+                    const menuItem = foodItems.find(f => f.name.toLowerCase() === it.name.toLowerCase());
+                    tempCart.push({
+                      id: menuItem ? menuItem.id : `kot-item-${idx}-${Math.random()}`,
+                      name: it.name,
+                      price: menuItem ? menuItem.price : 100,
+                      quantity: it.quantity,
+                      category: menuItem ? menuItem.category : 'Meals',
+                      image: menuItem ? menuItem.image : 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=150&h=100&q=80',
+                      veg: menuItem ? menuItem.veg : true,
+                      prepTime: menuItem ? menuItem.prepTime : 10,
+                      selectedModifiers: (it.modifiers || []).map((mName: string) => {
+                        if (menuItem) {
+                          const mObj = menuItem.modifiers.find(m => m.name.toLowerCase() === mName.toLowerCase());
+                          if (mObj) return mObj;
+                        }
+                        return { id: `mod-${idx}`, name: mName, price: 0 };
+                      }),
+                      notes: it.notes || '',
+                      isKOTPlaced: true,
+                    });
+                  });
+                });
+                
+                nextCart = tempCart;
                 isExistingTable = true;
               }
             }
@@ -379,9 +413,63 @@ export const useCartStore = create<CartState>((set, get) => {
       set({ cartItems: updatedCart });
 
       // 2. Add to KDS (Kitchen Queue)
-      const rawQueue = dashboardDataService.getKitchenQueue();
-      const activeBranch = useRestaurantStore.getState().activeBranchCode;
+      const existingKDSOrders = JSON.parse(localStorage.getItem('dineflow_kitchen_orders') || '[]');
       
+      const mapCategoryToStation = (catName: string): 'main-kitchen' | 'tandoor' | 'beverages' | 'bakery' | 'desserts' => {
+        const cat = catName.toLowerCase();
+        if (cat.includes('beverage') || cat.includes('coffee') || cat.includes('tea')) return 'beverages';
+        if (cat.includes('dessert') || cat.includes('kesari') || cat.includes('payasam')) return 'desserts';
+        if (cat.includes('dinner') || cat.includes('parotta') || cat.includes('roti') || cat.includes('burger') || cat.includes('pizza')) return 'tandoor';
+        return 'main-kitchen';
+      };
+
+      const ticketItems = newItems.map((item: any) => ({
+        name: item.name,
+        quantity: item.quantity,
+        modifiers: (item.selectedModifiers || []).map((m: any) => m.name),
+        notes: item.notes || '',
+        station: mapCategoryToStation(item.category || '')
+      }));
+
+      const maxPrep = Math.max(...newItems.map((i: any) => i.prepTime || 8), 8);
+
+      let priority: 'normal' | 'high' | 'vip' | 'rush' = 'normal';
+      const isVip = state.customerInfo?.name?.toLowerCase().includes('vip') || false;
+      if (isVip) priority = 'vip';
+      else if (state.orderType === 'delivery') priority = 'high';
+      else if (newItems.length > 4) priority = 'rush';
+
+      const specialFlags: string[] = [];
+      if (isVip) specialFlags.push('VIP Customer');
+      if (newItems.some((i: any) => i.name.toLowerCase().includes('dosa') || i.name.toLowerCase().includes('meals'))) {
+        specialFlags.push("Today's Special");
+      }
+      if (state.orderType === 'delivery') {
+        specialFlags.push('Rush Order');
+      }
+
+      const newKitchenTicket = {
+        id: orderId,
+        orderNumber: orderId.replace('KOT-', ''),
+        tableName: tableName,
+        orderType: state.orderType,
+        customerName: state.customerInfo?.name || 'Walk-in Guest',
+        captain: 'Hari',
+        branch: 'Gandhipuram HQ',
+        timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        elapsedSeconds: 0,
+        priority,
+        estimatedPrepMinutes: maxPrep,
+        status: 'pending',
+        specialFlags,
+        items: ticketItems
+      };
+
+      const nextKDSOrders = [newKitchenTicket, ...existingKDSOrders];
+      localStorage.setItem('dineflow_kitchen_orders', JSON.stringify(nextKDSOrders));
+
+      // Sync with mock dashboard queue
+      const rawQueue = dashboardDataService.getKitchenQueue();
       const newKDSOrder = {
         id: orderId,
         tableNumber: tableName,
@@ -393,7 +481,7 @@ export const useCartStore = create<CartState>((set, get) => {
         priority: state.orderType === 'delivery' ? 'high' as const : 'medium' as const,
         progress: 0,
         elapsedTime: 0,
-        estimatedTime: Math.max(...newItems.map((c) => c.prepTime), 8),
+        estimatedTime: maxPrep,
         paymentMethod: 'UPI' as const,
         chefName: 'Chef Muthvel S.',
         chefAvatar: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=60&h=60&q=80',
@@ -401,7 +489,6 @@ export const useCartStore = create<CartState>((set, get) => {
         type: state.orderType,
         totalAmount: total,
       };
-
       dashboardDataService.updateKitchenQueue([newKDSOrder, ...rawQueue]);
 
       // 3. Mark Table as occupied in useRestaurantStore!
@@ -479,6 +566,8 @@ export const useCartStore = create<CartState>((set, get) => {
         discount,
         total,
         status: 'completed',
+        paymentMethod: paymentMethod,                          // Original UI selection (e.g. 'PhonePe')
+        financeChannel: normalizePaymentChannel(paymentMethod), // Normalized channel ('upi' / 'cash' / 'card')
         timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
         customerInfo: state.customerInfo,
       };
@@ -509,7 +598,98 @@ export const useCartStore = create<CartState>((set, get) => {
       const filteredQueue = rawQueue.filter((o) => !(o.tableNumber === tableName));
       dashboardDataService.updateKitchenQueue(filteredQueue);
 
-      // 4. Mark Table as available (or cleaning) in useRestaurantStore!
+      // Sync KDS kitchen tickets status to completed upon payment (to close the table session)
+      try {
+        const existingKDSOrders = JSON.parse(localStorage.getItem('dineflow_kitchen_orders') || '[]');
+        const updatedKDSOrders = existingKDSOrders.map((t: any) => {
+          if (t.tableName === tableName && t.status !== 'completed' && t.status !== 'cancelled') {
+            return { ...t, status: 'completed' as const };
+          }
+          return t;
+        });
+        localStorage.setItem('dineflow_kitchen_orders', JSON.stringify(updatedKDSOrders));
+        useKitchenStore.setState({ tickets: updatedKDSOrders });
+      } catch (err) {
+        console.error('Error closing KDS tickets on payment:', err);
+      }
+
+      // 5. Update CRM Customer profile (if attached)
+      if (state.customerInfo && state.customerInfo.phone) {
+        try {
+          const customersStr = localStorage.getItem('sri_crm_customers') || '[]';
+          const customers = JSON.parse(customersStr);
+          const matchedCust = customers.find((c: any) => c.phone === state.customerInfo.phone);
+          if (matchedCust) {
+            const updatedCustomers = customers.map((c: any) => {
+              if (c.phone === state.customerInfo.phone) {
+                const nextVisits = (c.totalVisits || 0) + 1;
+                const nextLtv = (c.lifetimeValue || 0) + total;
+                const nextAvg = Math.round(nextLtv / nextVisits);
+                return {
+                  ...c,
+                  totalVisits: nextVisits,
+                  lifetimeValue: nextLtv,
+                  avgSpend: nextAvg,
+                  lastVisit: new Date().toISOString().split('T')[0]
+                };
+              }
+              return c;
+            });
+            localStorage.setItem('sri_crm_customers', JSON.stringify(updatedCustomers));
+            useCRMStore.setState({ customers: updatedCustomers });
+          } else {
+            // Customer doesn't exist, create them
+            const newCust = {
+              id: `CST-${Math.floor(Math.random() * 90000) + 10000}`,
+              name: state.customerInfo.name || 'Walk-in',
+              phone: state.customerInfo.phone,
+              email: '',
+              photo: '',
+              tier: 'Silver',
+              points: 0,
+              totalVisits: 1,
+              avgSpend: total,
+              lifetimeValue: total,
+              preferredTable: tableName,
+              favoriteDish: '',
+              lastVisit: new Date().toISOString().split('T')[0]
+            };
+            const updatedCustomers = [...customers, newCust];
+            localStorage.setItem('sri_crm_customers', JSON.stringify(updatedCustomers));
+            useCRMStore.setState({ customers: updatedCustomers });
+          }
+        } catch (err) {
+          console.error('Error updating CRM customer details:', err);
+        }
+      }
+
+      // 6. Update finance store active shift drawer — use financeChannel (normalized)
+      try {
+        const normalizedChannel = normalizePaymentChannel(paymentMethod);
+        const drawersStr = localStorage.getItem('sri_finance_drawers') || '[]';
+        const drawers = JSON.parse(drawersStr);
+        const updatedDrawers = drawers.map((d: any) => {
+          if (d.status === 'Open') {
+            const nextCash = normalizedChannel === 'cash' ? (d.cashReceived || 0) + total : (d.cashReceived || 0);
+            const nextUpi  = normalizedChannel === 'upi'  ? (d.upiReceived  || 0) + total : (d.upiReceived  || 0);
+            const nextCard = normalizedChannel === 'card' ? (d.cardReceived || 0) + total : (d.cardReceived || 0);
+            return {
+              ...d,
+              cashReceived: nextCash,
+              upiReceived:  nextUpi,
+              cardReceived: nextCard,
+              expectedClosing: d.openingBalance + nextCash - (d.cashPaid || 0)
+            };
+          }
+          return d;
+        });
+        localStorage.setItem('sri_finance_drawers', JSON.stringify(updatedDrawers));
+        useFinanceStore.setState({ drawerShifts: updatedDrawers });
+      } catch (err) {
+        console.error('Error updating finance drawer shift:', err);
+      }
+
+      // 7. Mark Table as cleaning in useRestaurantStore
       if (state.orderType === 'dine-in' && state.selectedTableId) {
         const tablesStore = useRestaurantStore.getState().tables;
         let floorIdFound = '';
@@ -520,7 +700,7 @@ export const useCartStore = create<CartState>((set, get) => {
           }
         }
         if (floorIdFound) {
-          // Transition to Available
+          // Transition to available
           useRestaurantStore.getState().updateTable(floorIdFound, state.selectedTableId, { status: 'available' });
         }
         

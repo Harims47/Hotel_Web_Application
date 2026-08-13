@@ -169,11 +169,7 @@ export const POSRightPanel: React.FC = () => {
   };
 
   const handlePaymentSuccess = (paymentMethod: string) => {
-    // Settle sale, deduct raw ingredients
-    cartItems.forEach((item) => {
-      useInventoryStore.getState().deductIngredientsForOrder(item.name, item.quantity);
-    });
-
+    // Settle sale (inventory deduction happens canonically inside completePayment)
     completePayment(paymentMethod, discountPercent);
     setDiscountPercent(0);
     setActivePaymentOrder(null);
@@ -193,317 +189,122 @@ export const POSRightPanel: React.FC = () => {
   const serviceCharge = taxConfig.enableServiceCharge ? billableAmount * (taxConfig.serviceChargePercent / 100) : 0;
   const total = billableAmount + cgst + sgst + serviceCharge;
 
+  const activeTable = selectedTableId ? flatTablesList.find((t) => t.id === selectedTableId) : null;
+  const tableName = activeTable ? (activeTable.number.toLowerCase().includes('table') ? activeTable.number : `Table ${activeTable.number}`) : 'Counter';
+  const tableCapacity = activeTable ? activeTable.capacity : 0;
+  const orderNumberText = activeTable ? `Order #T-${activeTable.number}` : 'Order #F0001';
+
   return (
-    <div className="bg-white rounded-2xl border border-primary/10 shadow-premium flex flex-col h-[calc(100vh-10rem)] select-none justify-between overflow-hidden">
-      
-      {/* 1. TOP SECTION: Unified Compact Order Header (Customer, Type, Table) */}
-      <div className="flex flex-col gap-2 p-2 border-b border-primary/5 select-none shrink-0 bg-white shadow-sm">
-        
-        {/* Row 1: The ultra-compact selector line: 👤 Customer ▼ | 🍽 Order Type ▼ | 🪑 Table ▼ */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold text-textColor-muted">
+    <div className="p-5 rounded-3xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border space-y-4 shadow-sm sticky top-20 flex flex-col justify-between h-full select-none overflow-hidden">
+      <div className="space-y-4 flex flex-col flex-1 min-h-0">
+        {/* 1. TOP SECTION: Table Header */}
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-dark-border pb-3 shrink-0">
+          <div>
+            <h3 className="font-extrabold text-base text-slate-900 dark:text-white">{tableName} Order Cart</h3>
+            <p className="text-xs text-slate-400 font-mono">({tableCapacity} People Seated)</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-dark-surface text-slate-600 dark:text-slate-300 text-[10px] font-mono font-bold shrink-0">{orderNumberText}</span>
+        </div>
+
+        {/* 2. MIDDLE SECTION: Scrollable Cart Items List */}
+        <div className="space-y-3 flex-1 min-h-0 overflow-hidden flex flex-col">
+          <h4 className="text-xs font-extrabold text-slate-900 dark:text-white shrink-0">Cart Items ({cartItems.length})</h4>
           
-          {/* Customer select chip */}
-          <div className="relative flex items-center">
-            <select
-              value={customerInfo.type}
-              onChange={(e) => {
-                const type = e.target.value as 'walk-in' | 'existing' | 'new';
-                if (type === 'walk-in') {
-                  setCustomerInfo({ type, name: 'Walk-In Guest', phone: '' });
-                } else if (type === 'existing') {
-                  setCustomerInfo({ type, name: REGULAR_CUSTOMERS[0].name, phone: REGULAR_CUSTOMERS[0].phone });
-                } else {
-                  setCustomerInfo({ type, name: '', phone: '' });
-                }
-              }}
-              className="h-7 px-1.5 rounded-lg bg-brandBg/60 border border-primary/10 text-textColor font-extrabold focus:outline-none cursor-pointer hover:text-primary transition-colors leading-none"
-            >
-              <option value="walk-in">👤 Walk-in ▼</option>
-              <option value="existing">👤 Regular ▼</option>
-              <option value="new">👤 New ▼</option>
-            </select>
-          </div>
+          <div className="space-y-2.5 overflow-y-auto custom-scrollbar pr-1 flex-1">
+            {cartItems.map((item) => {
+              const modifierKey = getModifiersKey(item.selectedModifiers, item.notes);
+              const modifierTotal = item.selectedModifiers.reduce((sum, m) => sum + m.price, 0);
+              const singlePrice = item.price + modifierTotal;
+              const itemTotal = singlePrice * item.quantity;
 
-          <span className="text-primary/20 font-light select-none">|</span>
-
-          {/* Order Type select chip */}
-          <div className="relative flex items-center">
-            <select
-              value={orderType}
-              onChange={(e) => {
-                const type = e.target.value as any;
-                setOrderType(type);
-                if (type !== 'dine-in') setSelectedTableId(null);
-              }}
-              className="h-7 px-1.5 rounded-lg bg-brandBg/60 border border-primary/10 text-textColor font-extrabold focus:outline-none cursor-pointer hover:text-primary transition-colors leading-none"
-            >
-              <option value="dine-in">🍽 Dine-In ▼</option>
-              <option value="takeaway">🥡 Takeaway ▼</option>
-              <option value="delivery">🛵 Delivery ▼</option>
-            </select>
-          </div>
-
-          {orderType === 'dine-in' && (
-            <>
-              <span className="text-primary/20 font-light select-none">|</span>
-              {/* Table select chip */}
-              <div className="relative flex items-center">
-                <select
-                  value={selectedTableId || ''}
-                  onChange={(e) => setSelectedTableId(e.target.value || null)}
-                  className="h-7 px-1.5 rounded-lg bg-brandBg/60 border border-primary/10 text-textColor font-extrabold focus:outline-none cursor-pointer hover:text-primary transition-colors leading-none"
-                >
-                  <option value="">🪑 Select Table ▼</option>
-                  {flatTablesList.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      🪑 {t.number} ({t.status === 'occupied' ? 'Occupied' : 'Free'})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Row 2: Compact Secondary Details (inputs for Regular phone, New name, Pickup, Delivery) */}
-        {(customerInfo.type !== 'walk-in' || orderType !== 'dine-in') && (
-          <div className="flex flex-col gap-1.5 p-1.5 bg-brandBg/10 border border-primary/5 rounded-lg mt-0.5 animate-fadeIn">
-            {/* Customer Inputs */}
-            {customerInfo.type === 'existing' && (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[9px] font-bold text-textColor-muted">Select Phone:</span>
-                <select
-                  value={customerInfo.phone}
-                  onChange={(e) => {
-                    const found = REGULAR_CUSTOMERS.find((c) => c.phone === e.target.value);
-                    if (found) setCustomerInfo({ name: found.name, phone: found.phone });
-                  }}
-                  className="h-6.5 flex-1 px-1.5 rounded border border-primary/10 bg-white text-[9px] font-bold text-textColor focus:outline-none"
-                >
-                  {REGULAR_CUSTOMERS.map((c) => (
-                    <option key={c.phone} value={c.phone}>
-                      {c.name} ({c.phone})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {customerInfo.type === 'new' && (
-              <div className="grid grid-cols-2 gap-1.5">
-                <input
-                  type="text"
-                  placeholder="Guest Name"
-                  value={customerInfo.name}
-                  onChange={(e) => setCustomerInfo({ name: e.target.value })}
-                  className="h-6.5 px-1.5 text-[9px] font-bold rounded border border-primary/10 bg-white focus:outline-none focus:border-primary/30"
-                />
-                <input
-                  type="text"
-                  placeholder="Mobile Phone"
-                  value={customerInfo.phone}
-                  onChange={(e) => setCustomerInfo({ phone: e.target.value })}
-                  className="h-6.5 px-1.5 text-[9px] font-bold rounded border border-primary/10 bg-white focus:outline-none focus:border-primary/30"
-                />
-              </div>
-            )}
-
-            {/* Takeaway Pickup */}
-            {orderType === 'takeaway' && (
-              <div className="flex items-center justify-between gap-1.5">
-                <span className="text-[9px] font-bold text-textColor-muted">Pickup Time:</span>
-                <input
-                  type="text"
-                  placeholder="e.g. 07:30 PM"
-                  value={customerInfo.pickupTime || ''}
-                  onChange={(e) => setCustomerInfo({ pickupTime: e.target.value })}
-                  className="h-6.5 w-32 px-1.5 text-[9px] font-bold rounded border border-primary/10 bg-white text-textColor focus:outline-none text-right"
-                />
-              </div>
-            )}
-
-            {/* Delivery Details */}
-            {orderType === 'delivery' && (
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[9px] font-bold text-textColor-muted">Courier:</span>
-                  <select
-                    value={customerInfo.deliveryPartner || 'Swiggy'}
-                    onChange={(e) => setCustomerInfo({ deliveryPartner: e.target.value })}
-                    className="h-6.5 w-28 px-1 rounded border border-primary/10 bg-white text-[9px] font-bold text-textColor focus:outline-none"
-                  >
-                    <option value="Swiggy">Swiggy Partner</option>
-                    <option value="Zomato">Zomato Delivery</option>
-                    <option value="Self Delivery">Self Courier</option>
-                  </select>
-                </div>
-                <input
-                  type="text"
-                  placeholder="Delivery Street Address"
-                  value={customerInfo.address || ''}
-                  onChange={(e) => setCustomerInfo({ address: e.target.value })}
-                  className="w-full h-6.5 px-1.5 text-[9px] font-semibold rounded border border-primary/10 bg-white text-textColor focus:outline-none"
-                />
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* 2. MIDDLE SECTION: Order Items list (Independently scrollable - maximum height priority) */}
-      <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2 scrollbar-thin bg-brandBg/5">
-        <span className="text-[9px] font-extrabold uppercase tracking-wider text-textColor-muted px-0.5">
-          Order Items ({cartItems.reduce((s, it) => s + it.quantity, 0)})
-        </span>
-        
-        <div className="space-y-2">
-          {cartItems.map((item) => {
-            const modifierKey = getModifiersKey(item.selectedModifiers, item.notes);
-            const modifierTotal = item.selectedModifiers.reduce((sum, m) => sum + m.price, 0);
-            const singleTotal = item.price + modifierTotal;
-
-            return (
-              <div
-                key={`${item.id}-${modifierKey}`}
-                className="flex flex-col gap-1.5 p-3 rounded-xl border border-primary/5 bg-white hover:border-primary/15 transition-all select-none shadow-sm"
-              >
-                <div className="flex justify-between items-start gap-2">
-                  <div
-                    className="min-w-0 cursor-pointer"
-                    onClick={() => setModifyingItem(item)}
-                    title="Click to modify add-ons"
-                  >
-                    <p className="text-xs font-bold text-textColor leading-tight hover:text-primary transition-colors truncate">
+              return (
+                <div key={`${item.id}-${modifierKey}`} className="flex items-center justify-between text-xs py-1.5 border-b border-slate-50 dark:border-dark-border/50">
+                  <div className="flex items-center gap-2 truncate">
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">{item.quantity}x</span>
+                    <span 
+                      className="font-semibold text-slate-800 dark:text-slate-200 truncate cursor-pointer hover:text-red-500" 
+                      onClick={() => setModifyingItem(item)}
+                      title="Customize add-ons"
+                    >
                       {item.name}
-                    </p>
-                    <p className="text-[10px] text-textColor-muted mt-0.5 font-bold">
-                      ₹{singleTotal}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => removeItem(item.id, modifierKey)}
-                    className="p-1 text-textColor-light hover:text-danger rounded transition-colors shrink-0 outline-none"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {/* Modifiers List badge */}
-                {item.selectedModifiers.length > 0 && (
-                  <span className="text-[8px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded italic w-max max-w-full truncate leading-none">
-                    {item.selectedModifiers.map(m => m.name).join(', ')}
-                  </span>
-                )}
-                {item.notes && (
-                  <span className="text-[8.5px] font-bold text-danger italic leading-none truncate">
-                    * {item.notes}
-                  </span>
-                )}
-
-                {/* Quantity adjusts */}
-                <div className="flex items-center justify-between border-t border-primary/5 pt-2.5 mt-1 select-none">
-                  <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider ${
-                    item.isKOTPlaced 
-                      ? 'bg-success/10 text-success border border-success/15' 
-                      : 'bg-primary/10 text-primary border border-primary/15'
-                  }`}>
-                    {item.isKOTPlaced ? 'KOT Sent' : 'New Item'}
-                  </span>
-
-                  <div className="flex items-center border border-primary/10 rounded-lg p-1 bg-white gap-3">
-                    <button
-                      onClick={() => updateQty(item.id, modifierKey, item.quantity - 1)}
-                      className="p-1.5 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
-                    >
-                      <Minus className="w-3.5 h-3.5" />
-                    </button>
-                    <span className="text-xs font-extrabold text-textColor px-3 min-w-[24px] text-center">
-                      {item.quantity}
                     </span>
-                    <button
-                      onClick={() => updateQty(item.id, modifierKey, item.quantity + 1)}
-                      className="p-1.5 hover:bg-primary/5 text-textColor-muted hover:text-primary rounded outline-none"
+                    {!item.isKOTPlaced && (
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0">NEW</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">₹{itemTotal}</span>
+                    <button 
+                      onClick={() => removeItem(item.id, modifierKey)} 
+                      className="text-slate-400 hover:text-red-500 transition-colors"
+                      title="Remove item"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
 
-          {cartItems.length === 0 && (
-            <div className="py-14 text-center flex flex-col items-center justify-center gap-3">
-              <UtensilsCrossed className="w-8 h-8 text-textColor-light/40" />
-              <p className="text-[10px] text-textColor-muted font-bold leading-relaxed max-w-[130px]">
-                Cart is empty. Select menu items to build bill.
-              </p>
-            </div>
-          )}
+            {cartItems.length === 0 && (
+              <div className="py-14 text-center flex flex-col items-center justify-center gap-3">
+                <UtensilsCrossed className="w-8 h-8 text-slate-400" />
+                <p className="text-[10px] text-slate-500 font-bold leading-relaxed max-w-[130px]">
+                  Cart is empty. Select menu items to build bill.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* 3. BOTTOM SECTION: Bill summary and action triggers (Sticky at bottom) */}
-      <div className="p-3 border-t border-primary/10 bg-brandBg/10 flex flex-col gap-2.5 shrink-0 shadow-premium">
-        {/* Dynamic Totals */}
-        <div className="space-y-1 text-xs font-bold text-textColor-muted">
-          <div className="flex justify-between">
+      <div className="space-y-4 shrink-0 pt-2 bg-white dark:bg-dark-card border-t border-slate-100 dark:border-dark-border">
+        {/* 3. CALCULATIONS SECTION: Subtotal, CGST+SGST, Total */}
+        <div className="space-y-2 text-xs font-mono">
+          <div className="flex justify-between text-slate-500">
             <span>Subtotal</span>
-            <span className="text-textColor font-extrabold">₹{subtotal}</span>
+            <span className="font-bold text-slate-800 dark:text-slate-200">₹{subtotal}</span>
           </div>
           {discountPercent > 0 && (
-            <div className="flex justify-between text-danger">
+            <div className="flex justify-between text-red-500">
               <span>Discount ({discountPercent}%)</span>
-              <span>-₹{discountVal.toFixed(2)}</span>
+              <span className="font-bold">-₹{discountVal.toFixed(2)}</span>
             </div>
           )}
-          <div className="flex justify-between">
-            <span>GST (5%)</span>
-            <span className="text-textColor font-semibold">₹{(cgst + sgst).toFixed(2)}</span>
+          <div className="flex justify-between text-slate-500">
+            <span>Tax (5% GST)</span>
+            <span className="font-bold text-slate-800 dark:text-slate-200">₹{Math.round(cgst + sgst)}</span>
           </div>
           {serviceCharge > 0 && (
-            <div className="flex justify-between">
-              <span>Service Charge ({taxConfig.serviceChargePercent}%)</span>
-              <span className="text-textColor font-semibold">₹{serviceCharge.toFixed(2)}</span>
+            <div className="flex justify-between text-slate-500">
+              <span>Service Charge</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">₹{Math.round(serviceCharge)}</span>
             </div>
           )}
-          <div className="flex justify-between text-sm font-extrabold text-textColor border-t border-primary/5 pt-1.5">
-            <span>Grand Total</span>
-            <span className="text-primary font-extrabold">₹{total.toFixed(2)}</span>
+          <div className="pt-2 border-t border-slate-100 dark:border-dark-border flex justify-between text-sm font-extrabold text-slate-900 dark:text-white">
+            <span>Total Payable</span>
+            <span className="font-mono text-slate-900 dark:text-white text-base">₹{Math.round(total)}</span>
           </div>
         </div>
 
-        {/* Action Triggers Row */}
-        <div className="grid grid-cols-2 gap-1.5 mt-0.5">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={holdCart}
-            disabled={cartItems.length === 0}
-            className="rounded-xl h-9.5 text-[10px] font-extrabold"
-            leftIcon={<Pause className="w-3.5 h-3.5" />}
-          >
-            Hold (F3)
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
+        {/* 4. ACTIONS SECTION: Kitchen & Payment Buttons */}
+        <div className="space-y-2.5">
+          <button
             onClick={handleKOTClick}
             disabled={cartItems.length === 0}
-            className="rounded-xl h-9.5 text-[10px] font-extrabold text-primary border-primary/20 bg-primary-50/20"
-            leftIcon={<UtensilsCrossed className="w-3.5 h-3.5" />}
+            className="w-full py-3.5 rounded-2xl font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition-all min-h-[48px] active:scale-95 bg-amber-500 hover:bg-amber-400 text-white shadow-amber-500/25 disabled:opacity-50 disabled:cursor-not-allowed animate-pulse"
           >
-            KOT (F4)
-          </Button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send w-4 h-4"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+            SEND NEW ITEMS TO KITCHEN ({cartItems.filter(it => !it.isKOTPlaced).reduce((s, c) => s + c.quantity, 0)})
+          </button>
+          
           <button
             onClick={() => handleBillClick(false)}
             disabled={cartItems.length === 0}
-            className="col-span-2 w-full h-12 bg-primary text-white text-xs font-extrabold rounded-xl hover:bg-primary-dark shadow-premium hover:shadow-lg flex items-center justify-center gap-1.5 transition-all duration-200 hover:scale-[1.01] hover:ring-2 hover:ring-primary/20 hover:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed select-none"
+            className="w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow-lg shadow-red-600/25 flex items-center justify-center gap-2 transition-all min-h-[48px] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Coins className="w-4.5 h-4.5" />
-            <span>Generate Bill (Ctrl+Enter)</span>
-            <ChevronRight className="w-4 h-4 ml-1" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-qr-code w-4 h-4"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>
+            Show Table Payment QR (₹{Math.round(total)})
           </button>
         </div>
       </div>

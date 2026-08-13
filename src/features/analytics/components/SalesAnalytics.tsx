@@ -85,8 +85,8 @@ export const SalesAnalytics: React.FC = () => {
           <svg viewBox={`0 0 ${widthH} ${heightH}`} className="w-full overflow-visible">
             <defs>
               <linearGradient id="salesGlowH" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FC8019" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#FC8019" stopOpacity="0.0" />
+                <stop offset="0%" stopColor="#DC2626" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#DC2626" stopOpacity="0.0" />
               </linearGradient>
             </defs>
             {/* Grid lines */}
@@ -95,14 +95,14 @@ export const SalesAnalytics: React.FC = () => {
               return <line key={i} x1={paddingH.left} y1={gridY} x2={widthH - paddingH.right} y2={gridY} stroke="#F1F5F9" strokeWidth="1" />;
             })}
             <path d={areaPathH} fill="url(#salesGlowH)" />
-            <path d={linePathH} fill="none" stroke="#FC8019" strokeWidth="2.5" />
+            <path d={linePathH} fill="none" stroke="#DC2626" strokeWidth="2.5" />
             {hourlyPoints.map((p, idx) => (
               <circle
                 key={idx}
                 cx={p.x}
                 cy={p.y}
                 r={hoveredHourIdx === idx ? 5 : 3.5}
-                fill="#FC8019"
+                fill="#DC2626"
                 stroke="#FFFFFF"
                 strokeWidth="1.5"
                 className="cursor-pointer transition-all duration-150"

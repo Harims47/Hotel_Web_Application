@@ -98,7 +98,7 @@ export const ReservationManagementPage: React.FC = () => {
   };
 
   return (
-    <div className="p-6 flex flex-col gap-6 select-none bg-brandBg min-h-screen">
+    <div className="p-6 flex flex-col gap-6 select-none bg-[#FFF8F2] min-h-screen">
       
       {/* 1. Header with page actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">

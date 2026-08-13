@@ -101,7 +101,7 @@ export const WeeklyRevenueChart: React.FC = () => {
                   y1={gridY}
                   x2={width - paddingRight}
                   y2={gridY}
-                  stroke="rgba(252, 128, 25, 0.06)"
+                  stroke="rgba(220, 38, 38, 0.06)"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
@@ -127,7 +127,7 @@ export const WeeklyRevenueChart: React.FC = () => {
                 y={paddingTop}
                 width={barWidth * 2 + barGap * 2 + 16}
                 height={chartHeight + 5}
-                fill={hoveredIdx === idx ? 'rgba(252, 128, 25, 0.04)' : 'transparent'}
+                fill={hoveredIdx === idx ? 'rgba(220, 38, 38, 0.04)' : 'transparent'}
                 className="cursor-pointer transition-all duration-150"
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
@@ -139,7 +139,7 @@ export const WeeklyRevenueChart: React.FC = () => {
                 y={item.revY}
                 width={barWidth}
                 height={item.revH}
-                fill={hoveredIdx === idx ? '#FC8019' : 'rgba(252, 128, 25, 0.8)'}
+                fill={hoveredIdx === idx ? '#DC2626' : 'rgba(220, 38, 38, 0.8)'}
                 rx="3"
                 className="transition-all duration-200"
               />

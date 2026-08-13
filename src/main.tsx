@@ -14,9 +14,9 @@ createRoot(document.getElementById('root')!).render(
         style: {
           background: '#FFFFFF',
           color: '#1F2937',
-          border: '1px solid rgba(252, 128, 25, 0.1)',
+          border: '1px solid rgba(220, 38, 38, 0.1)',
           borderRadius: '12px',
-          boxShadow: '0 10px 30px -4px rgba(252, 128, 25, 0.05)',
+          boxShadow: '0 10px 30px -4px rgba(220, 38, 38, 0.05)',
         },
         className: 'font-sans text-sm',
       }}
